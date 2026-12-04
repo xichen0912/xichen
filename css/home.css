@@ -47,7 +47,7 @@
   flex: none; width: clamp(150px, 15vw, 220px);
   transition: opacity .6s ease-out, transform .8s cubic-bezier(.22, 1, .36, 1);
 }
-.loader__frame .ph { aspect-ratio: 4 / 3; border-radius: 6px; }
+.loader__frame .ph { aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; }
 /* 停住后：中间那张放大提亮，其余退暗 */
 .loader__strip.is-settled .loader__frame { opacity: .3; }
 .loader__strip.is-settled .loader__frame.is-center { opacity: 1; transform: scale(1.18); position: relative; z-index: 1; }

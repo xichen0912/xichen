@@ -13,22 +13,29 @@
   let seen = false;
   try { seen = sessionStorage.getItem('xc-intro') === '1'; } catch {}
 
-  if (!loader || reduce || seen) {
+  const covers = cards
+    .map(card => card.querySelector('.proj__visual img')?.parentElement)
+    .filter(Boolean);
+
+  if (!loader || reduce || seen || !covers.length) {
     loader?.remove();
     requestAnimationFrame(reveal);
   } else {
     try { sessionStorage.setItem('xc-intro', '1'); } catch {}
     root.style.overflow = 'hidden';
 
-    // 用作品卡重复铺成一整行照片（奇数张，保证有正中间那张），不带标题
+    // Reuse the project thumbnails and their crop styles in the opening strip.
     const strip = loader.querySelector('.loader__strip');
-    const N = 15, mid = Math.floor(N / 2);
-    strip.innerHTML = Array.from({ length: N }, (_, i) => {
-      const k = ((i - mid) % cards.length + cards.length) % cards.length;   // 让 01 正好落在中间
-      const num = cards[k].dataset.num;
-      return `<figure class="loader__frame"><div class="ph mono">${num}</div></figure>`;
-    }).join('');
-    const frames = [...strip.children];
+    const frameCount = 15;
+    const mid = Math.floor(frameCount / 2);
+    const frames = Array.from({ length: frameCount }, (_, index) => {
+      const coverIndex = ((index - mid) % covers.length + covers.length) % covers.length;
+      const frame = document.createElement('figure');
+      frame.className = 'loader__frame';
+      frame.append(covers[coverIndex].cloneNode(true));
+      return frame;
+    });
+    strip.replaceChildren(...frames);
 
     const pct = loader.querySelector('.loader__pct');
     const D = 2800;
