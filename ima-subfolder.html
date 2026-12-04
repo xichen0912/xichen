@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ima Subfolder Saving · Xi Chen</title>
   <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/case-contents.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     body{margin:0;background:#fff}
-    .boards{width:1440px;margin:0 auto}
+    .boards{width:min(100%,1440px);margin:0 auto}
     .board{display:block;width:1440px}
     .case-foot{display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin:0 auto;padding:64px 24px 96px;font-family:var(--font-sans,system-ui)}
     .case-foot a{color:#111;text-decoration:none;font-size:18px}
@@ -74,6 +75,13 @@
   </div>
   </section>
 </div></div></template></section>
+    <nav class="case-contents case-contents--inline" aria-label="On this page">
+      <span>On this page</span>
+          <a href="#ImaMain">Overview</a>
+          <a href="#ImaFlow">Save flow</a>
+          <a href="#ImaContext">Entry points</a>
+          <a href="#ImaInteraction">Folder picker</a>
+    </nav>
 <section class="board" id="ImaFlow"><template shadowrootmode="open"><style>:host{display:block;width:1440px} img,video{max-width:none}</style><style>
 .host-body{margin:0;background:#FFFFFF}
 .pill{padding:6px 16px;border:1px solid rgba(255,255,255,0.4);border-radius:999px;font-size:13px;color:#FFFFFF;white-space:nowrap}
@@ -184,8 +192,6 @@
   </main>
   <footer class="case-foot"><a href="index.html#work">← All work</a><a href="senidz.html">Next: Senidz →</a></footer>
   <script src="js/topnav.js"></script>
-  <script>
-    (()=>{const m=document.querySelector('.boards');const fit=()=>{m.style.zoom=Math.min(1,document.documentElement.clientWidth/1440)};fit();addEventListener('resize',fit);})();
-  </script>
+  <script src="js/case-contents.js"></script>
 </body>
 </html>

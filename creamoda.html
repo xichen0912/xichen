@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Creamoda · Xi Chen</title>
   <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/case-contents.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Kosugi&amp;display=swap" rel="stylesheet">
   <style>
     body{margin:0;background:#fff}
-    .boards{width:1440px;margin:0 auto}
+    .boards{width:min(100%,1440px);margin:0 auto}
     .board{display:block;width:1440px}
     .case-foot{display:flex;justify-content:space-between;align-items:center;max-width:1280px;margin:0 auto;padding:64px 24px 96px;font-family:var(--font-sans,system-ui)}
     .case-foot a{color:#111;text-decoration:none;font-size:18px}
@@ -85,6 +86,17 @@ a{color:#F5820D}a:hover{color:#F28E31}
     </div>
   </section>
 </div></div></template></section>
+    <details class="case-contents case-contents--long">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+          <a href="#Main">Overview</a>
+          <a href="#CreamodaBrief">Project brief</a>
+          <a href="#CreamodaJourney">User journey</a>
+          <a href="#CreamodaLayout">Layout &amp; onboarding</a>
+          <a href="#CreamodaGenerate">Image generation</a>
+          <a href="#CreamodaRestyle">Restyling &amp; screens</a>
+      </nav>
+    </details>
 <section class="board" id="CreamodaBrief"><template shadowrootmode="open"><style>:host{display:block;width:1440px} img,video{max-width:none}</style><style>
 .host-body{margin:0;background:#000}
 a{color:#F5820D}a:hover{color:#F28E31}
@@ -516,8 +528,6 @@ a{color:#F5820D}a:hover{color:#F28E31}
   </main>
   <footer class="case-foot"><a href="index.html#work">← All work</a><a href="ima-subfolder.html">Next: ima Subfolder Saving →</a></footer>
   <script src="js/topnav.js"></script>
-  <script>
-    (()=>{const m=document.querySelector('.boards');const fit=()=>{m.style.zoom=Math.min(1,document.documentElement.clientWidth/1440)};fit();addEventListener('resize',fit);})();
-  </script>
+  <script src="js/case-contents.js"></script>
 </body>
 </html>

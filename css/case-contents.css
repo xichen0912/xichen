@@ -1,0 +1,75 @@
+.boards > .board {
+  zoom: var(--board-scale, 1);
+  scroll-margin-top: 88px;
+}
+
+.case-contents {
+  color: #555;
+  font: 500 14px/1.5 "Instrument Sans", system-ui, sans-serif;
+  padding: 18px clamp(16px, 4vw, 48px);
+  border-block: 1px solid #ededed;
+}
+
+.case-contents a {
+  color: inherit;
+  text-decoration: none;
+  padding-block: 4px;
+}
+
+.case-contents a:hover,
+.case-contents a[aria-current] {
+  color: #151515;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.case-contents summary {
+  width: fit-content;
+  cursor: pointer;
+  color: #222;
+}
+
+.case-contents--inline,
+.case-contents--long nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+}
+
+.case-contents--inline > span {
+  font-weight: 700;
+  color: #222;
+}
+
+.case-contents--long nav {
+  padding-top: 10px;
+}
+
+@media (min-width: 1820px) {
+  .case-contents--long {
+    position: fixed;
+    top: 24vh;
+    left: max(24px, calc((100vw - 1440px) / 2 - 176px));
+    width: 152px;
+    max-height: 68vh;
+    overflow: auto;
+    border: 0;
+    padding: 0;
+    visibility: hidden;
+  }
+
+  .case-contents--long.is-visible {
+    visibility: visible;
+  }
+
+  .case-contents--long summary {
+    display: none;
+  }
+
+  .case-contents--long nav {
+    display: grid;
+    gap: 6px;
+    padding-top: 0;
+  }
+}
