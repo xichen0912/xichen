@@ -197,3 +197,22 @@
   .slide-in { opacity: 1; filter: none; transform: none; }
   .proj { opacity: 1; transform: none; break-inside: avoid; }
 }
+
+/* Senidz case-study cover, scaled to the project card. */
+.proj__visual .senidz-cover {
+  container-type: inline-size;
+  background: linear-gradient(115deg, #ffe7b8 0%, #fff7e8 28%, #fff 62%);
+  color: #2b2b2b;
+  overflow: hidden;
+}
+
+.senidz-cover__composition {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 805;
+  font-family: "Instrument Sans", "PingFang SC", sans-serif;
+}
+
+.senidz-cover__layer {
+  position: absolute;
+}
