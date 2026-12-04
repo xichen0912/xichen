@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 iOA Login · ima × iOA</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="nav__brand" href="index.html">ima × iOA Enterprise Login</a>
+    <nav class="nav__sections" aria-label="Chapters">
+      <a href="chapter-01.html" aria-current="page">01 iOA Login</a><span class="nav__sep">·</span>
+      <a href="chapter-02.html">02 Identity Isolation</a><span class="nav__sep">·</span>
+      <a href="chapter-03.html">03 Public Feature Limits</a><span class="nav__sep">·</span>
+      <a href="chapter-04.html">04 Simplified Logic</a><span class="nav__sep">·</span>
+      <a href="chapter-05.html">05 Unified Usage</a>
+    </nav>
+    <nav class="nav__menu" aria-label="Site">
+      <a href="index.html">Background</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Lead -->
+    <section class="lead grid">
+      <h1>iOA Login: use ima with a trusted company identity</h1>
+      <ul class="tags">
+        <li class="tag">Chapter 01</li>
+        <li class="tag">Identity foundation</li>
+        <li class="tag">Mobile + Desktop</li>
+        <li class="tag">Login flow</li>
+      </ul>
+      <div class="intro">
+        <p>Employees sign in to ima with one-tap iOA authorization and use the product under a trusted company identity. This lays the groundwork for unified token quota management.</p>
+      </div>
+    </section>
+
+    <div class="hero grid" aria-hidden="true">
+      <div class="hero__board">
+        <figure class="window"><img src="../design/10-pc-login/screens/01-login-modal.png" alt=""></figure>
+        <figure class="screen"><img src="../design/01-homepage/screens/03-ioa-authorize.png" alt=""></figure>
+        <figure class="screen"><img src="../design/01-homepage/screens/05-home-logged-in.png" alt=""></figure>
+        <figure class="screen"><img src="../design/02-me/screens/01-me.png" alt=""></figure>
+      </div>
+    </div>
+
+    <!-- 1.1 Login flow -->
+    <section class="section">
+      <div class="section-head grid">
+        <h2><span class="num">1.1</span>Login flow</h2>
+        <p>On mobile, users authorize with iOA in one tap. On desktop, ima detects the iOA intranet and users confirm their identity in the browser before returning to the app.</p>
+      </div>
+
+      <div class="sub">
+        <div class="sub-head"><h3 class="sub-label">Mobile</h3><span class="sub-rule"></span></div>
+        <div class="sub-body grid">
+          <div class="sub-desc">
+            <p>Tap iOA Login on the home screen, choose iOA Quick Login, then confirm on the iOA authorization page. The app returns to the home screen, signed in.</p>
+          </div>
+          <ol class="sub-media flow-row">
+            <li>
+              <figure class="screen">
+                <img src="../design/01-homepage/screens/01-home.png" alt="ima home screen, signed out">
+                <span class="connector connector--right"></span>
+              </figure>
+              <p class="caption"><span class="step-num">01</span><span>Tap iOA Login</span></p>
+            </li>
+            <li>
+              <figure class="screen">
+                <img src="../design/01-homepage/screens/02-choose-method.png" alt="Login method picker">
+                <span class="connector connector--right"></span>
+              </figure>
+              <p class="caption"><span class="step-num">02</span><span>Choose iOA Quick Login</span></p>
+            </li>
+            <li>
+              <figure class="screen">
+                <img src="../design/01-homepage/screens/03-ioa-authorize.png" alt="iOA one-tap authorization page">
+                <span class="connector connector--right"></span>
+              </figure>
+              <p class="caption"><span class="step-num">03</span><span>Tap Confirm Login</span></p>
+            </li>
+            <li>
+              <figure class="screen">
+                <img src="../design/01-homepage/screens/04-logging-in.png" alt="Signing in">
+                <span class="connector connector--right"></span>
+              </figure>
+              <p class="caption"><span class="step-num">04</span><span>Signing in, auto redirect</span></p>
+            </li>
+            <li>
+              <figure class="screen">
+                <img src="../design/01-homepage/screens/05-home-logged-in.png" alt="Home screen after sign-in">
+              </figure>
+              <p class="caption"><span class="step-num">05</span><span>Back home, signed in</span></p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-head"><h3 class="sub-label">Desktop</h3><span class="sub-rule"></span></div>
+        <div class="sub-body grid">
+          <div class="sub-desc">
+            <p>When ima detects the iOA intranet, the login dialog opens on the iOA tab with one-click Quick Login. Users confirm their iOA identity in the browser, then return to the ima app signed in.</p>
+          </div>
+          <ol class="sub-media flow-snake">
+            <li>
+              <figure class="window">
+                <img src="../design/10-pc-login/screens/01-login-modal.png" alt="Login dialog on the iOA tab">
+                <span class="connector connector--right"></span>
+              </figure>
+              <p class="caption"><span class="step-num">01</span><span>Intranet detected, iOA tab by default. Click Quick Login</span></p>
+            </li>
+            <li>
+              <figure class="window">
+                <img src="../design/10-pc-login/screens/02-logging-in.png" alt="Button changes to Signing in">
+              </figure>
+              <p class="caption"><span class="step-num">02</span><span>Button shows “Signing in” and the browser opens</span></p>
+              <span class="connector connector--down"></span>
+            </li>
+            <li>
+              <figure class="window">
+                <img src="../design/10-pc-login/screens/03-ioa-web-auth.png" alt="iOA identity confirmation in the browser">
+                <span class="connector connector--left"></span>
+              </figure>
+              <p class="caption"><span class="step-num">03</span><span>Browser recognizes the signed-in iOA account. Click Quick Login</span></p>
+            </li>
+            <li>
+              <figure class="window">
+                <img src="img/10-pc-login/04-home-logged-in.png" alt="Back in the app, signed in">
+              </figure>
+              <p class="caption"><span class="step-num">04</span><span>Back in the app, signed in</span></p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.2 Company identity -->
+    <section class="section">
+      <div class="section-head grid">
+        <h2><span class="num">1.2</span>Company identity</h2>
+        <p>After sign-in, the company name Tencent appears under the account name, so users always know which identity they are using.</p>
+      </div>
+
+      <div class="sub">
+        <div class="sub-head"><h3 class="sub-label">Mobile</h3><span class="sub-rule"></span></div>
+        <div class="sub-body grid">
+          <div class="sub-desc">
+            <p>The account card on the Me tab shows Tencent. Tap it to open the account page, with avatar, name, and sign out.</p>
+          </div>
+          <div class="sub-media">
+            <div class="pair pair--phones">
+              <div>
+                <figure class="screen"><img src="../design/02-me/screens/01-me.png" alt="Me tab, account card showing Tencent"></figure>
+                <p class="caption"><span class="step-num">01</span><span>Account card on the Me tab</span></p>
+              </div>
+              <div>
+                <figure class="screen"><img src="../design/02-me/screens/02-account.png" alt="Account page"></figure>
+                <p class="caption"><span class="step-num">02</span><span>Account page</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="sub-head"><h3 class="sub-label">Desktop</h3><span class="sub-rule"></span></div>
+        <div class="sub-body grid">
+          <div class="sub-desc">
+            <p>Click the avatar in the top left to open the profile menu, which shows the account and company. Click the account to open the account dialog, with avatar, username, and sign out.</p>
+          </div>
+          <div class="sub-media pair">
+            <div>
+              <figure class="window"><img src="img/11-pc-me/01-me-menu.png" alt="Desktop profile menu showing karosu / Tencent"></figure>
+              <p class="caption"><span class="step-num">01</span><span>Profile menu with account and company</span></p>
+            </div>
+            <div>
+              <figure class="window"><img src="img/11-pc-me/02-account.png" alt="Desktop account dialog"></figure>
+              <p class="caption"><span class="step-num">02</span><span>Account dialog: avatar, username, sign out</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.3 Key decisions -->
+    <section class="section">
+      <div class="section-head grid">
+        <h2><span class="num">1.3</span>Key decisions</h2>
+      </div>
+      <div class="grid">
+        <div class="points">
+          <article class="point">
+            <span class="point__num">01</span>
+            <div>
+              <h3>Default to iOA on the intranet</h3>
+              <p>On the intranet, the desktop login dialog opens on the iOA tab, one click from Quick Login.</p>
+            </div>
+          </article>
+          <article class="point">
+            <span class="point__num">02</span>
+            <div>
+              <h3>Reuse the existing iOA identity</h3>
+              <p>Mobile uses one-tap iOA authorization. Desktop recognizes the iOA account already signed in to the browser, so users only confirm.</p>
+            </div>
+          </article>
+          <article class="point">
+            <span class="point__num">03</span>
+            <div>
+              <h3>Keep the company identity visible</h3>
+              <p>Both the mobile Me tab and the desktop profile menu show Tencent.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="next grid">
+      <a href="chapter-02.html">
+        <div>
+          <p class="next__label">Next · 02</p>
+          <p class="next__title">Identity Isolation</p>
+        </div>
+        <span class="next__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span>ima × iOA Enterprise Login</span>
+    <span>2026</span>
+  </footer>
+
+</body>
+</html>

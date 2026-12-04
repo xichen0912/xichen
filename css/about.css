@@ -1,0 +1,97 @@
+/* ==========================================================================
+   about.css — About 页（版式参考 luissoma.com/about），配色字体沿用 v2.css
+   结构：逐词显现的问候 → 细线分隔的三栏区块（标题 / 条目 / 说明）
+   ========================================================================== */
+
+/* ---------- 开场 ---------- */
+.hello {
+  min-height: 72svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(28px, 3vw, 40px);
+  padding: 120px var(--gutter) 64px;
+  text-align: center;
+}
+.hello h1 { font-size: clamp(32px, 3.4vw, 48px); font-weight: 500; line-height: 1.15; }
+.hello h1 .w {
+  display: inline-block;
+  opacity: 0; filter: blur(12px);
+  transition: opacity .8s ease-out, filter .8s ease-out;
+}
+.hello.is-in h1 .w { opacity: 1; filter: none; }
+
+/* ---------- 区块：细线分隔，三栏 ---------- */
+/* About 页没有左侧目录，用更宽的内容区（参考站约 1300） */
+.rows { --container: 1320px; --gutter: clamp(20px, 5.5vw, 80px); padding-bottom: var(--section); }
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 2.4fr) minmax(0, 4.4fr);
+  column-gap: clamp(24px, 3vw, 48px);
+  padding-block: clamp(56px, 6vw, 88px);
+  border-top: 1px solid var(--line);
+}
+.row__title { font-size: clamp(28px, 2.7vw, 40px); font-weight: 500; line-height: 1.15; }
+.row__items { grid-column: 2 / 4; display: grid; gap: clamp(32px, 3vw, 44px); }
+.item { display: grid; grid-template-columns: subgrid; grid-column: 1 / 3; column-gap: inherit; }
+.row__items { grid-template-columns: subgrid; column-gap: clamp(24px, 3vw, 48px); }
+.item__head h3 { font-size: 19px; font-weight: 500; line-height: 1.3; }
+.item__org { margin-top: 6px; font-size: 14px; color: var(--fg-soft); }
+.item__date { margin-top: 4px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-muted); }
+.item__body { font-size: 15px; line-height: 1.55; color: var(--fg-soft); }
+.item__body ul { display: grid; gap: 8px; padding-left: 1.1em; list-style: disc; }
+.item__body li::marker { color: var(--fg-muted); }
+.item__body strong { color: var(--fg); font-weight: 500; }
+
+/* About 段：右侧两栏合并放长段落 */
+.intro { grid-column: 2 / 4; }
+.intro p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--fg); }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-top: 18px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
+.tags li + li::before { content: ""; display: inline-block; width: 1px; height: 12px; margin: 0 14px; vertical-align: -1px; background: rgba(255, 255, 255, .2); }
+.cv-link { display: inline-flex; gap: 4px; margin-top: 28px; font-size: 15px; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
+.cv-link:hover { color: var(--accent-soft); border-color: currentColor; }
+
+/* Skills：四到五列清单 */
+.skills { grid-column: 1 / 4; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px clamp(20px, 2.4vw, 40px); margin-top: clamp(40px, 4vw, 56px); }
+.skills h4 { margin-bottom: 12px; font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
+.skills li { font-size: 15px; line-height: 1.9; color: var(--fg-soft); }
+
+/* Contact */
+.contact { grid-column: 2 / 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.contact dt { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
+.contact dd { margin-top: 8px; font-size: 16px; }
+.contact a { transition: color .2s; }
+.contact a:hover { color: var(--accent-soft); }
+
+/* 结尾大号邀请 */
+.getintouch {
+  display: block;
+  padding-block: clamp(72px, 9vw, 140px);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.getintouch small { display: block; font-size: 15px; color: var(--fg-muted); }
+.getintouch strong {
+  display: inline-block; margin-top: 16px;
+  font-size: clamp(36px, 5vw, 72px); font-weight: 600; line-height: 1.1;
+  transition: color .3s;
+}
+.getintouch:hover strong { color: var(--accent-soft); }
+
+/* 滚动进入时淡入 */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease-out, transform .8s cubic-bezier(.22, 1, .36, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .row { grid-template-columns: 1fr; row-gap: 32px; }
+  .row__items, .intro, .contact, .skills { grid-column: 1; }
+  .row__items, .item { grid-template-columns: 1fr; grid-column: 1; row-gap: 14px; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hello h1 .w, .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+}
+@media print {
+  .reveal, .hello h1 .w { opacity: 1; transform: none; filter: none; }
+  .hello { min-height: auto; }
+}

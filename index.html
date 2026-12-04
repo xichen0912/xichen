@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xi Chen · Product Designer</title>
+  <link rel="stylesheet" href="css/v2.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body id="top">
+
+  <!-- 开场加载页：项目卡片从右向左横穿，百分比走完后整屏向左滑出 -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__labels mono">
+      <span>[ Xi Chen · Portfolio ]</span>
+      <span>[ <span class="loader__pct">000</span> Percent ]</span>
+    </div>
+    <div class="loader__strip"></div>
+  </div>
+
+  <header class="topnav">
+    <div class="topnav__bar">
+      <a class="topnav__brand" href="#top" aria-label="Back to top">
+        <span class="topnav__mark">XC<span class="topnav__live"></span></span>
+        <span>Xi Chen<span class="topnav__period">.</span></span>
+      </a>
+      <div class="topnav__right">
+        <button class="topnav__more" type="button" aria-label="Show menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="topnav__links">
+          <nav class="topnav__nav" aria-label="Site">
+            <a href="#work" aria-current="page">Work</a>
+            <a href="about.html">About</a>
+            <a href="files/Xi_Chen_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+          </nav>
+          <span class="topnav__sep" aria-hidden="true"></span>
+          <a class="topnav__cta" href="about.html#contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="hero__meta mono">
+        <span class="slide-in" style="--i:0">[ Product designer ]</span>
+        <span class="slide-in" style="--i:1">[ Berkeley, CA ]</span>
+        <span class="slide-in" style="--i:2">[ Portfolio 2026 ]</span>
+      </p>
+      <h1><span class="slide-in" style="--i:2">Xi</span> <span class="slide-in" style="--i:3">Chen</span></h1>
+      <p class="hero__sub"><span class="slide-in" style="--i:5">Designing AI products, enterprise tools, and care experiences for older adults. Master of Design at UC Berkeley.</span></p>
+      <!-- 下滑提示：一道光沿细线往下走 -->
+      <a class="scroll-cue" href="#work" aria-label="Scroll to projects">
+        <span class="scroll-cue__label mono">[ Scroll ]</span>
+        <span class="scroll-cue__track" aria-hidden="true"><span class="scroll-cue__light"></span></span>
+        <span class="scroll-cue__dot" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- 作品：两列网格（卡片样式参考 georgialyu.com），宽度与首屏对齐；滚动到时从右侧依次滑入 -->
+    <section class="work" id="work">
+      <p class="work__label mono"><span>[ Projects ]</span><span>[ 05 ]</span></p>
+      <div class="projects">
+        <a class="proj" href="workbuddy.html" data-num="01">
+          <div class="proj__visual"><div class="ph mono"><img src="assets/dfd7818547.jpg" alt="WorkBuddy launch video still" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div></div>
+          <div class="proj__row">
+            <h3 class="proj__name">WorkBuddy In-app Upgrade</h3>
+            <div class="proj__tags"><span>Pricing</span><span>Payments</span></div>
+          </div>
+          <p class="proj__desc">A design proposal that moves payment from a third-level page into the main desktop interface.</p>
+        </a>
+        <a class="proj" href="creamoda.html" data-num="02">
+          <div class="proj__visual"><div class="ph mono"><img src="assets/fcb7f2424c.jpg" alt="Creamoda on a laptop" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div></div>
+          <div class="proj__row">
+            <h3 class="proj__name">Creamoda</h3>
+            <div class="proj__tags"><span>AI</span><span>Web app</span></div>
+          </div>
+          <p class="proj__desc">An AI apparel platform that takes non-designers from idea to production-ready garment.</p>
+        </a>
+        <a class="proj" href="ima-subfolder.html" data-num="03">
+          <div class="proj__visual"><div class="ph mono"><img src="assets/b6ff2039a3.png" alt="ima picker with folders" style="width:100%;height:100%;object-fit:cover;object-position:top left;display:block"></div></div>
+          <div class="proj__row">
+            <h3 class="proj__name">ima Subfolder Saving</h3>
+            <div class="proj__tags"><span>Knowledge base</span><span>IA</span></div>
+          </div>
+          <p class="proj__desc">Save straight into the right folder from the picker people already use.</p>
+        </a>
+        <a class="proj" href="senidz.html" data-num="04">
+          <div class="proj__visual"><div class="ph mono"><img src="assets/e73a5e02b0.jpg" alt="Senidz home screen" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div>
+          <div class="proj__row">
+            <h3 class="proj__name">Senidz</h3>
+            <div class="proj__tags"><span>Mobile</span><span>Health</span><span>Research</span></div>
+          </div>
+          <p class="proj__desc">A virtual pet app for older adults, tested with 8 participants using SUS.</p>
+        </a>
+        <a class="proj" href="chapter-01-v2.html" data-num="05">
+          <div class="proj__visual"><div class="ph mono">[ Image ]</div></div>
+          <div class="proj__row">
+            <h3 class="proj__name">ima × iOA Enterprise Login</h3>
+            <div class="proj__tags"><span>Enterprise</span><span>Security</span></div>
+          </div>
+          <p class="proj__desc">Launched iOA sign-in for all Tencent employees and resolved 10+ security risk types.</p>
+        </a>
+      </div>
+      <p class="work__label mono"><a href="about.html">[ More about me → ]</a></p>
+    </section>
+
+    <footer class="home-foot">
+      <a class="big" href="about.html">About me →</a>
+      <p class="mono"><a href="mailto:xichen0806@berkeley.edu">xichen0806@berkeley.edu</a></p>
+    </footer>
+  </main>
+
+  <script src="js/topnav.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

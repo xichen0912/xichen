@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 iOA Login · ima × iOA</title>
+  <link rel="stylesheet" href="css/v2.css">
+</head>
+<body id="top">
+
+  <header class="topnav">
+    <div class="topnav__bar">
+      <a class="topnav__brand" href="#top" aria-label="Back to top">
+        <span class="topnav__mark">ima<span class="topnav__live"></span></span>
+        <span>ima × iOA<span class="topnav__period">.</span></span>
+      </a>
+      <div class="topnav__right">
+        <button class="topnav__more" type="button" aria-label="Show menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="topnav__links">
+          <nav class="topnav__nav" aria-label="Site">
+            <a href="index.html#work" aria-current="page">Work</a>
+            <a href="about.html">About</a>
+            <a href="files/Xi_Chen_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+          </nav>
+          <span class="topnav__sep" aria-hidden="true"></span>
+          <a class="topnav__cta" href="chapter-02.html">Next chapter →</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#overview">Overview</a>
+    <a href="#task-flow">Task flow</a>
+    <a href="#login-screens">Login screens</a>
+    <a href="#company-identity">Company identity</a>
+    <a href="#key-decisions">Key decisions</a>
+  </nav>
+
+  <!-- 首屏：官网视频压暗做背景，英文标题叠在左下 -->
+  <header class="hero">
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div class="hero__text">
+      <p class="title__eyebrow">Chapter 01 · Identity foundation</p>
+      <h1 class="hero__title">iOA Login: <span class="title__line">use ima with a trusted company identity</span></h1>
+      <p class="hero__lede">ima is Tencent’s AI workspace for personal knowledge bases. I designed how employees sign in with their company iOA identity, and what that identity can and cannot do.</p>
+      <dl class="stats">
+        <div><dt>10+</dt><dd>security risk types addressed</dd></div>
+        <div><dt>4</dt><dd>rules for the iOA identity</dd></div>
+        <div><dt>100 GB</dt><dd>storage for every iOA user</dd></div>
+      </dl>
+      </div>
+      <div class="hero__media">
+      <video class="hero__bg" muted loop playsinline preload="auto" poster="media/ima-ai-generate-poster.jpg" aria-hidden="true">
+        <source src="media/ima-ai-generate.mp4" type="video/mp4">
+      </video>
+      </div>
+    </div>
+    <p class="hero__credit">Background: ima official footage</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Title -->
+    <section class="title">
+      <dl class="meta">
+        <div><dt>Platform</dt><dd>Mobile + Desktop</dd></div>
+        <div><dt>Type</dt><dd>Login flow</dd></div>
+        <div><dt>Principle</dt><dd>Identity foundation</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+      </dl>
+      <div class="banner" aria-hidden="true">
+        <figure class="window"><img src="../design/10-pc-login/screens/01-login-modal.png" alt=""></figure>
+        <figure class="phone"><img src="../design/01-homepage/screens/03-ioa-authorize.png" alt=""></figure>
+        <figure class="phone"><img src="../design/01-homepage/screens/05-home-logged-in.png" alt=""></figure>
+        <figure class="phone"><img src="../design/02-me/screens/01-me.png" alt=""></figure>
+      </div>
+    </section>
+
+    <!-- Overview + chapter steps -->
+    <section class="block" id="overview">
+      <h2 class="block-title">Overview</h2>
+      <div class="overview">
+        <p>This project lets Tencent employees sign in to ima with one-tap iOA authorization and use the product under a trusted company identity. This lays the groundwork for unified token quota management.</p>
+        <p><strong>Why first:</strong> every later chapter depends on knowing that a user is signed in with iOA.</p>
+      </div>
+      <ol class="steps" aria-label="Chapters">
+        <li aria-current="step"><span class="steps__circle">01</span><span class="steps__label">iOA Login</span></li>
+        <li class="steps__arrow a1" aria-hidden="true">››</li>
+        <li><span class="steps__circle">02</span><span class="steps__label">Identity Isolation</span></li>
+        <li class="steps__arrow a2" aria-hidden="true">››</li>
+        <li><span class="steps__circle">03</span><span class="steps__label">Public Feature Limits</span></li>
+        <li class="steps__arrow a3" aria-hidden="true">››</li>
+        <li><span class="steps__circle">04</span><span class="steps__label">Simplified Logic</span></li>
+        <li class="steps__arrow a4" aria-hidden="true">››</li>
+        <li><span class="steps__circle">05</span><span class="steps__label">Unified Usage</span></li>
+      </ol>
+    </section>
+
+    <!-- 1 Task flow -->
+    <section class="block" id="task-flow">
+      <h2 class="block-title"><span class="num">1</span>Task flow</h2>
+      <p class="block-lede">Mobile authorizes with iOA in one tap. Desktop detects the iOA intranet and confirms identity in the browser.</p>
+      <div class="sub-body lanes">
+        <div class="lane">
+          <span class="lane__name">Mobile</span>
+          <div class="nodes">
+            <div class="node">Tap iOA Login</div><span class="edge"></span>
+            <div class="node">Choose iOA Quick Login</div><span class="edge"></span>
+            <div class="node">Confirm on iOA</div><span class="edge"></span>
+            <div class="node">Auto redirect</div><span class="edge"></span>
+            <div class="node node--end">Signed in</div>
+          </div>
+        </div>
+        <div class="lane">
+          <span class="lane__name">Desktop</span>
+          <div class="nodes">
+            <div class="node">Intranet detected</div><span class="edge"></span>
+            <div class="node">Click Quick Login</div><span class="edge"></span>
+            <div class="node">Confirm in browser</div><span class="edge"></span>
+            <div class="node node--end">Signed in</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 Login screens -->
+    <section class="block" id="login-screens">
+      <h2 class="block-title"><span class="num">2</span>Login screens</h2>
+
+      <div class="sub">
+        <h3 class="sub-title">Mobile</h3>
+        <p class="sub-text">Tap iOA Login, choose iOA Quick Login, then confirm on the iOA authorization page. The app returns home, signed in.</p>
+        <ol class="sub-body phone-row">
+          <li><figure class="phone"><img src="../design/01-homepage/screens/01-home.png" alt="ima home screen, signed out"></figure><p class="caption"><b>01</b>Tap iOA Login</p></li>
+          <li><figure class="phone"><img src="../design/01-homepage/screens/02-choose-method.png" alt="Login method picker"></figure><p class="caption"><b>02</b>Choose iOA Quick Login</p></li>
+          <li><figure class="phone"><img src="../design/01-homepage/screens/03-ioa-authorize.png" alt="iOA authorization page"></figure><p class="caption"><b>03</b>Tap Confirm Login</p></li>
+          <li><figure class="phone"><img src="../design/01-homepage/screens/04-logging-in.png" alt="Signing in"></figure><p class="caption"><b>04</b>Signing in, auto redirect</p></li>
+          <li><figure class="phone"><img src="../design/01-homepage/screens/05-home-logged-in.png" alt="Home screen after sign-in"></figure><p class="caption"><b>05</b>Back home, signed in</p></li>
+        </ol>
+      </div>
+
+      <div class="sub">
+        <h3 class="sub-title">Desktop</h3>
+        <p class="sub-text">On the iOA intranet, the login dialog opens on the iOA tab. Users confirm their identity in the browser, then return to the ima app signed in.</p>
+        <ol class="sub-body window-grid">
+          <li><figure class="window"><img src="../design/10-pc-login/screens/01-login-modal.png" alt="Login dialog on the iOA tab"></figure><p class="caption"><b>01</b>Intranet detected, iOA tab by default. Click Quick Login</p></li>
+          <li><figure class="window"><img src="../design/10-pc-login/screens/02-logging-in.png" alt="Button shows Signing in"></figure><p class="caption"><b>02</b>Button shows “Signing in” and the browser opens</p></li>
+          <li><figure class="window"><img src="../design/10-pc-login/screens/03-ioa-web-auth.png" alt="iOA confirmation in the browser"></figure><p class="caption"><b>03</b>Browser recognizes the signed-in iOA account. Click Quick Login</p></li>
+          <li><figure class="window"><img src="img/10-pc-login/04-home-logged-in.png" alt="Back in the app, signed in"></figure><p class="caption"><b>04</b>Back in the app, signed in</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3 Company identity -->
+    <section class="block" id="company-identity">
+      <h2 class="block-title"><span class="num">3</span>Company identity</h2>
+      <p class="block-lede">After sign-in, Tencent appears under the account name, so users always know which identity they are using.</p>
+
+      <div class="sub">
+        <h3 class="sub-title">Mobile</h3>
+        <div class="sub-body annotated">
+          <div class="notes notes--left">
+            <div class="note"><h4>Company label</h4><p>Tencent sits under the account name on the Me tab.</p></div>
+            <div class="note"><h4>Account entry</h4><p>Tap the card to open the account page.</p></div>
+          </div>
+          <figure class="phone"><img src="../design/02-me/screens/01-me.png" alt="Me tab, account card showing Tencent"></figure>
+          <div class="notes">
+            <div class="note"><h4>Account page</h4><p>Shows avatar and name.</p></div>
+            <div class="note"><h4>Sign out</h4><p>Available from the account page.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub">
+        <h3 class="sub-title">Desktop</h3>
+        <p class="sub-text">Click the avatar to open the profile menu with account and company. Click the account to open the account dialog.</p>
+        <div class="sub-body window-grid">
+          <div><figure class="window"><img src="img/11-pc-me/01-me-menu.png" alt="Desktop profile menu showing karosu / Tencent"></figure><p class="caption"><b>01</b>Profile menu with account and company</p></div>
+          <div><figure class="window"><img src="img/11-pc-me/02-account.png" alt="Desktop account dialog"></figure><p class="caption"><b>02</b>Account dialog: avatar, username, sign out</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Key decisions -->
+    <section class="block" id="key-decisions">
+      <h2 class="block-title"><span class="num">4</span>Key decisions</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="card__num">01</span>
+          <h3>Default to iOA on the intranet</h3>
+          <p>The desktop login dialog opens on the iOA tab, one click from Quick Login.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">02</span>
+          <h3>Reuse the existing iOA identity</h3>
+          <p>Mobile uses one-tap authorization. Desktop recognizes the iOA account already signed in to the browser.</p>
+        </article>
+        <article class="card">
+          <span class="card__num">03</span>
+          <h3>Keep the company identity visible</h3>
+          <p>Both the mobile Me tab and the desktop profile menu show Tencent.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container footer">
+    <a class="footer__next" href="chapter-02.html">
+      <div><small>Next chapter · 02</small><strong>Identity Isolation</strong></div>
+      <span class="footer__arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="footer__meta"><span>ima × iOA Enterprise Login</span><span>2026</span></div>
+  </footer>
+
+
+  <script>
+    // 首屏背景视频：在视野内播放，离开暂停；减少动态效果时只显示封面
+    (() => {
+      const hero = document.querySelector('.hero');
+      const video = hero.querySelector('video');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      new IntersectionObserver(([e]) => {
+        e.isIntersecting ? video.play().catch(() => {}) : video.pause();
+      }).observe(hero);
+    })();
+
+    // 左侧目录：滚到 Platform / Type 信息行进入视野才出现，首屏不显示；往回滚到首屏再隐藏
+    (() => {
+      const meta = document.querySelector('.title .meta');
+      if (!meta) return;
+      const update = () => document.body.classList.toggle('toc-off', meta.getBoundingClientRect().top > innerHeight * 0.85);
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    })();
+
+    // 左侧目录：滚动时高亮当前所在区块
+    (() => {
+      const links = [...document.querySelectorAll('.toc a')];
+      const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+      let ticking = false;
+      const update = () => {
+        const line = innerHeight * 0.35;
+        let i = sections.findLastIndex(s => s.getBoundingClientRect().top <= line);
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = sections.length - 1;
+        links.forEach((a, k) => a.toggleAttribute('aria-current', k === i));
+        ticking = false;
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      addEventListener('resize', update);
+      update();
+    })();
+  </script>
+
+  <script src="js/topnav.js"></script>
+</body>
+</html>
