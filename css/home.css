@@ -66,6 +66,7 @@
   position: relative;
   min-height: 100svh;
   display: flex; flex-direction: column; justify-content: flex-end;
+  align-items: flex-start;   /* 首屏内容左对齐（覆盖 v2.css 的 flex-end） */
   gap: clamp(24px, 3vw, 40px);
   padding: 140px var(--pad-x) clamp(48px, 6vw, 88px);
 }
