@@ -7,7 +7,46 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  const reveal = () => body.classList.add('is-ready');
+  const reveal = () => { body.classList.add('is-ready'); autoScroll(); };
+
+  // ---------- 首屏停留几秒后自动往下滑到作品 ----------
+  // 每个标签页只自动滑一次；用户在等待或滑动过程中有任何操作（滚轮、触摸、按键、点击）就立刻取消
+  const READ_MS = 5500;   // 首屏文字入场约 1.5s + 阅读约 4s
+  const autoScroll = () => {
+    const work = document.getElementById('work');
+    if (!work || reduce || location.hash || scrollY > 10) return;
+    try {
+      if (sessionStorage.getItem('xc-auto') === '1') return;
+      sessionStorage.setItem('xc-auto', '1');
+    } catch {}
+
+    let timer, raf, done = false;
+    const events = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    const stop = () => {
+      done = true;
+      clearTimeout(timer); cancelAnimationFrame(raf);
+      root.style.scrollBehavior = '';
+      events.forEach(e => removeEventListener(e, stop));
+    };
+    events.forEach(e => addEventListener(e, stop, { passive: true }));
+
+    timer = setTimeout(() => {
+      if (done || scrollY > 10) return stop();
+      const from = scrollY;
+      const to = work.getBoundingClientRect().top + scrollY - 88;   // 让出顶部导航
+      const D = 1400;
+      let start;
+      root.style.scrollBehavior = 'auto';   // 由下面的动画控制速度，避免和 CSS 平滑滚动叠加
+      const step = now => {
+        if (done) return;
+        start ??= now;
+        const p = Math.min((now - start) / D, 1);
+        scrollTo(0, from + (to - from) * ease(p));
+        if (p < 1) raf = requestAnimationFrame(step); else stop();
+      };
+      raf = requestAnimationFrame(step);
+    }, READ_MS);
+  };
 
   // ---------- 开场 ----------
   let seen = false;
