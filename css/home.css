@@ -78,7 +78,8 @@
 }
 .hero__sub { max-width: 34em; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.45; color: var(--fg-soft); }
 /* 介绍句里的公司 logo：和正文同高、同色，像一个词一样嵌在句子里 */
-.inline-logo { display: inline-block; height: .78em; width: auto; vertical-align: -0.06em; margin-inline: .12em .03em; opacity: .85; }
+.hero__prev { display: block; margin-top: .9em; }   /* 单独起一行，和上面的介绍拉开 */
+.inline-logo { display: inline-block; height: 1.05em; width: auto; vertical-align: -0.16em; margin-left: .35em; }
 
 /* 横向进入：从右侧滑入并去模糊，按顺序错开 */
 .slide-in {
