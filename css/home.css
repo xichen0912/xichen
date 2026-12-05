@@ -77,9 +77,8 @@
   font-weight: 600; line-height: .95; letter-spacing: -.035em;
 }
 .hero__sub { max-width: 34em; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.45; color: var(--fg-soft); }
-/* 曾任职公司：标签 + 单色 logo，压低亮度，不抢标题 */
-.hero__logos .slide-in { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 16px clamp(24px, 2.6vw, 40px); color: var(--fg-muted); }
-.hero__logos img { height: clamp(18px, 1.6vw, 24px); width: auto; opacity: .7; }
+/* 介绍句里的公司 logo：和正文同高、同色，像一个词一样嵌在句子里 */
+.inline-logo { display: inline-block; height: .78em; width: auto; vertical-align: -0.06em; margin-inline: .12em .03em; opacity: .85; }
 
 /* 横向进入：从右侧滑入并去模糊，按顺序错开 */
 .slide-in {
