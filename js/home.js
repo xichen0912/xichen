@@ -35,6 +35,11 @@
       frame.append(covers[coverIndex].cloneNode(true));
       return frame;
     });
+    // 最后停在正中间的那张：用首屏画面，开场结束后正好接上首页
+    const heroShot = document.createElement('div');
+    heroShot.className = 'ph';
+    heroShot.innerHTML = '<img src="assets/intro-hero.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">';
+    frames[mid].replaceChildren(heroShot);
     strip.replaceChildren(...frames);
 
     const pct = loader.querySelector('.loader__pct');
