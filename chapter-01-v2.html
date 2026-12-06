@@ -4,19 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>01 iOA Login · ima × iOA</title>
-  <link rel="stylesheet" href="css/v2.css?v=orange">
+  <link rel="stylesheet" href="css/v2.css?v=static-nav">
 </head>
 <body id="top">
 
   <header class="topnav">
     <div class="topnav__bar">
       <a class="topnav__brand" href="#top" aria-label="Back to top">
-        <span class="topnav__mark">ima<span class="topnav__live"></span></span>
         <span>ima × iOA<span class="topnav__period">.</span></span>
       </a>
       <div class="topnav__right">
-        <button class="topnav__more" type="button" aria-label="Show menu" aria-expanded="false"><span></span><span></span><span></span></button>
-        <div class="topnav__links">
+        <button class="topnav__more" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
+        <div class="topnav__links" id="site-links">
           <nav class="topnav__nav" aria-label="Site">
             <a href="index.html#work" aria-current="page">Work</a>
             <a href="about.html">About</a>
@@ -212,7 +211,7 @@
       <div><small>Next chapter · 02</small><strong>Identity Isolation</strong></div>
       <span class="footer__arrow" aria-hidden="true">→</span>
     </a>
-    <div class="footer__meta"><span>ima × iOA Enterprise Login</span><span>2026</span></div>
+    <div class="footer__meta"><a href="index.html#work">← Back to Work</a><span>2026</span></div>
   </footer>
 
 
@@ -255,6 +254,6 @@
     })();
   </script>
 
-  <script src="js/topnav.js"></script>
+  <script src="js/topnav.js?v=static-nav"></script>
 </body>
 </html>

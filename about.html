@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Bella Chen</title>
-  <link rel="stylesheet" href="css/v2.css?v=orange">
+  <link rel="stylesheet" href="css/v2.css?v=static-nav">
   <link rel="stylesheet" href="css/about.css">
 </head>
 <body id="top">
@@ -12,12 +12,11 @@
   <header class="topnav">
     <div class="topnav__bar">
       <a class="topnav__brand" href="#top" aria-label="Back to top">
-        <span class="topnav__mark">BC<span class="topnav__live"></span></span>
         <span>Bella Chen<span class="topnav__period">.</span></span>
       </a>
       <div class="topnav__right">
-        <button class="topnav__more" type="button" aria-label="Show menu" aria-expanded="false"><span></span><span></span><span></span></button>
-        <div class="topnav__links">
+        <button class="topnav__more" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
+        <div class="topnav__links" id="site-links">
           <nav class="topnav__nav" aria-label="Site">
             <a href="index.html#work">Work</a>
             <a href="about.html" aria-current="page">About</a>
@@ -207,7 +206,7 @@
     </div>
   </main>
 
-  <script src="js/topnav.js"></script>
+  <script src="js/topnav.js?v=static-nav"></script>
   <script>
     // 开场逐词显现；区块滚动进入时淡入
     (() => {

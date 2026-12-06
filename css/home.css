@@ -64,11 +64,11 @@
 /* ---------- 首屏 ---------- */
 .hero {
   position: relative;
-  min-height: calc(100svh - clamp(150px, 20vh, 200px));   /* 首屏底部露出第一排作品卡片的上沿 */
+  min-height: calc(100svh - var(--topnav-height) - clamp(150px, 20vh, 200px));   /* 首屏底部露出第一排作品卡片的上沿 */
   display: flex; flex-direction: column; justify-content: flex-end;
   align-items: flex-start;   /* 首屏内容左对齐（覆盖 v2.css 的 flex-end） */
   gap: clamp(24px, 3vw, 40px);
-  padding: 140px var(--pad-x) clamp(32px, 4vw, 56px);
+  padding: 76px var(--pad-x) clamp(32px, 4vw, 56px);
 }
 :root { --pad-x: clamp(20px, 4vw, 64px); }
 .hero__meta { display: flex; flex-wrap: wrap; gap: 12px 40px; color: var(--fg-muted); }

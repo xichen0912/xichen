@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorkBuddy · Bella Chen</title>
-  <link rel="stylesheet" href="css/v2.css?v=orange">
+  <link rel="stylesheet" href="css/v2.css?v=static-nav">
   <link rel="stylesheet" href="css/case-contents.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -17,15 +17,14 @@
   </style>
 </head>
 <body id="top">
-  <header class="topnav">
+  <header class="topnav topnav--light">
     <div class="topnav__bar">
       <a class="topnav__brand" href="index.html" aria-label="Bella Chen home">
-        <span class="topnav__mark">BC<span class="topnav__live"></span></span>
         <span>Bella Chen<span class="topnav__period">.</span></span>
       </a>
       <div class="topnav__right">
-        <button class="topnav__more" type="button" aria-label="Show menu" aria-expanded="false"><span></span><span></span><span></span></button>
-        <div class="topnav__links">
+        <button class="topnav__more" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
+        <div class="topnav__links" id="site-links">
           <nav class="topnav__nav" aria-label="Site">
             <a href="index.html#work" aria-current="page">Work</a>
             <a href="about.html">About</a>
@@ -452,8 +451,8 @@
 </div>
 </div></div></template></section>
   </main>
-  <footer class="case-foot"><a href="index.html#work">← All work</a><a href="creamoda.html">Next: Creamoda →</a></footer>
-  <script src="js/topnav.js"></script>
+  <footer class="case-foot"><a href="index.html#work">← Back to Work</a><a href="creamoda.html">Next: Creamoda →</a></footer>
+  <script src="js/topnav.js?v=static-nav"></script>
   <script src="js/case-contents.js"></script>
 </body>
 </html>

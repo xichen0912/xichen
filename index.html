@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bella Chen · Product Experience Designer</title>
-  <link rel="stylesheet" href="css/v2.css?v=orange">
-  <link rel="stylesheet" href="css/home.css?v=orange">
+  <link rel="stylesheet" href="css/v2.css?v=static-nav">
+  <link rel="stylesheet" href="css/home.css?v=static-nav">
 </head>
 <body id="top">
 
@@ -21,12 +21,11 @@
   <header class="topnav">
     <div class="topnav__bar">
       <a class="topnav__brand" href="#top" aria-label="Back to top">
-        <span class="topnav__mark">BC<span class="topnav__live"></span></span>
         <span>Bella Chen<span class="topnav__period">.</span></span>
       </a>
       <div class="topnav__right">
-        <button class="topnav__more" type="button" aria-label="Show menu" aria-expanded="false"><span></span><span></span><span></span></button>
-        <div class="topnav__links">
+        <button class="topnav__more" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
+        <div class="topnav__links" id="site-links">
           <nav class="topnav__nav" aria-label="Site">
             <a href="#work" aria-current="page">Work</a>
             <a href="about.html">About</a>
@@ -115,7 +114,7 @@
     </footer>
   </main>
 
-  <script src="js/topnav.js"></script>
+  <script src="js/topnav.js?v=static-nav"></script>
   <script src="js/home.js?v=bella"></script>
 </body>
 </html>
