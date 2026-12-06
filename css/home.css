@@ -51,7 +51,7 @@
 /* 停住后：中间那张放大提亮，其余退暗 */
 .loader__strip.is-settled .loader__frame { opacity: .3; }
 .loader__strip.is-settled .loader__frame.is-center { opacity: 1; transform: scale(1.18); position: relative; z-index: 1; }
-.loader__frame.is-center .ph { border-color: rgba(130, 123, 255, .55); box-shadow: 0 0 40px rgba(79, 70, 229, .25); }
+.loader__frame.is-center .ph { border-color: rgba(255, 154, 60, .55); box-shadow: 0 0 40px rgba(245, 130, 13, .25); }
 
 /* 图片占位 */
 .ph {
@@ -115,7 +115,7 @@
   transition: background-color .3s, border-color .3s, color .3s;
 }
 .scroll-cue:hover .scroll-cue__label { color: var(--fg); }
-.scroll-cue:hover .scroll-cue__btn { background: var(--accent); border-color: var(--accent); color: #fff; animation-play-state: paused; }
+.scroll-cue:hover .scroll-cue__btn { background: var(--accent); border-color: var(--accent); color: var(--on-accent); animation-play-state: paused; }
 @keyframes cue-bob {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(8px); }
