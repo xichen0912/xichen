@@ -32,9 +32,9 @@
   padding-inline: 25vw;
   color: #fff;
   mix-blend-mode: difference;       /* 卡片从下面经过时标签依然清楚 */
-  transition: padding-inline .9s cubic-bezier(.76, 0, .24, 1);
+  transition: opacity .12s ease-out;
 }
-.loader.is-full .loader__labels { padding-inline: 32px; }
+.loader.is-sliding .loader__labels { opacity: 0; }
 .loader__strip {
   position: absolute; top: 50%; left: 0;
   display: flex; gap: 14px;

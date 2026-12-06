@@ -76,9 +76,11 @@ ol, ul { padding: 0; list-style: none; }
 }
 
 /* ---------- Site header ---------- */
-:root { --topnav-height: 64px; }
+:root { --topnav-height: 56px; }
+#work, #contact { scroll-margin-top: var(--topnav-height); }
 .topnav {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 100;
   color: var(--fg);
   background: var(--bg);

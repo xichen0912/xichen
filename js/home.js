@@ -88,6 +88,7 @@
       start ??= now;
       const p = Math.min((now - start) / D, 1);
       const e = ease(p);
+      if (p > 0) loader.classList.add('is-sliding');
       // 整行从屏幕右侧进入，停下时正中间那张对准屏幕中线
       const f = frames[mid];
       const from = innerWidth;
@@ -100,7 +101,7 @@
       strip.classList.add('is-settled');
       f.classList.add('is-center');
       setTimeout(() => {
-        loader.classList.add('is-full');               // 标签向两侧散开，照片淡出
+        loader.classList.add('is-full');               // 照片淡出
         setTimeout(() => {
           loader.classList.add('is-leaving');          // 整屏向左滑出
           root.style.overflow = '';
