@@ -1,38 +1,29 @@
+// 案例页：画板缩放到内容栏宽度 + 左侧章节进度高亮
 const caseBoards = document.querySelector('.boards');
-const caseContents = caseBoards.querySelector('.case-contents');
-const caseLinks = [...caseContents.querySelectorAll('a')];
+const caseLinks = [...document.querySelectorAll('.case-side__nav a')];
 const caseTargets = caseLinks.map(link => document.getElementById(link.hash.slice(1)));
-const cover = caseTargets[0];
-const sidebar = caseContents.classList.contains('case-contents--sidebar');
 
-function updateCaseContents() {
-  const current = caseTargets.findLastIndex(section => section.getBoundingClientRect().top <= 96);
+function updateCaseSide() {
+  // 当前章节：顶部已经越过视口上三分之一处的最后一个画板
+  const line = innerHeight * 0.35;
+  const current = Math.max(0, caseTargets.findLastIndex(section => section.getBoundingClientRect().top <= line));
   caseLinks.forEach((link, index) => {
-    if (index === Math.max(0, current)) {
-      link.setAttribute('aria-current', 'location');
-    } else {
-      link.removeAttribute('aria-current');
-    }
+    if (index === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
-  if (sidebar) {
-    caseContents.classList.toggle('is-visible', cover.getBoundingClientRect().bottom <= 96);
-  }
 }
 
 function fitCaseBoards() {
-  const scale = Math.min(1, document.documentElement.clientWidth / 1440);
+  const scale = Math.min(1, caseBoards.clientWidth / 1440);
   caseBoards.style.setProperty('--board-scale', scale);
-  updateCaseContents();
+  updateCaseSide();
 }
 
 let pendingCaseUpdate = false;
 window.addEventListener('scroll', () => {
   if (pendingCaseUpdate) return;
   pendingCaseUpdate = true;
-  requestAnimationFrame(() => {
-    pendingCaseUpdate = false;
-    updateCaseContents();
-  });
+  requestAnimationFrame(() => { pendingCaseUpdate = false; updateCaseSide(); });
 }, { passive: true });
 
 window.addEventListener('resize', fitCaseBoards);

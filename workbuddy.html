@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorkBuddy · Bella Chen</title>
   <link rel="stylesheet" href="css/v2.css?v=latin-font">
-  <link rel="stylesheet" href="css/case-contents.css?v=summary">
+  <link rel="stylesheet" href="css/case-contents.css?v=side">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
@@ -44,6 +44,19 @@
     <p>The pricing page that is live today is a later, different version.</p>
     <p class="case-summary__note">The full case study below is laid out for a wide screen. Pinch to zoom, or open it on a computer.</p>
   </section>
+  <!-- 宽屏：左侧固定的面包屑 + 章节进度，当前章节高亮 -->
+  <aside class="case-side" aria-label="On this page">
+    <p class="case-side__crumb"><a href="index.html">← Work</a><span aria-hidden="true">/</span><strong>WorkBuddy</strong></p>
+    <nav class="case-side__nav">
+      <a href="#WorkBuddyMain">Overview</a>
+      <a href="#WorkBuddyFlow">Payment flow</a>
+      <a href="#WorkBuddyAccount">Account menu</a>
+      <a href="#WorkBuddyPlan">Plans</a>
+      <a href="#WorkBuddyTopUp">Top-up</a>
+      <a href="#WorkBuddyReward">Where it ended</a>
+    </nav>
+    <a class="case-side__next" href="ima-subfolder.html">Next: ima →</a>
+  </aside>
   <main class="boards">
 <section class="board" id="WorkBuddyMain"><template shadowrootmode="open"><style>:host{display:block;width:1440px} img,video{max-width:none}</style><style>
 .host-body{margin:0;background:#191919}
@@ -113,14 +126,6 @@
 </section>
 
 </div></div></template></section>
-    <nav class="case-contents case-contents--sidebar" aria-label="On this page">
-          <a href="#WorkBuddyMain">Overview</a>
-          <a href="#WorkBuddyFlow">Payment flow</a>
-          <a href="#WorkBuddyAccount">Account menu</a>
-          <a href="#WorkBuddyPlan">Plans</a>
-          <a href="#WorkBuddyTopUp">Top-up</a>
-          <a href="#WorkBuddyReward">Where it ended</a>
-    </nav>
 <section class="board" id="WorkBuddyFlow"><template shadowrootmode="open"><style>:host{display:block;width:1440px} img,video{max-width:none}</style><style>
 .host-body{margin:0;background:#FAFAFA}
 .pill{padding:6px 16px;border:1px solid rgba(255,255,255,0.4);border-radius:999px;font-size:13px;color:#FFFFFF;white-space:nowrap}
@@ -462,6 +467,6 @@
   </main>
   <footer class="case-foot"><a href="index.html#work">← Back to Work</a><a href="ima-subfolder.html">Next: ima Subfolder Saving →</a></footer>
   <script src="js/topnav.js?v=static-nav"></script>
-  <script src="js/case-contents.js"></script>
+  <script src="js/case-contents.js?v=side"></script>
 </body>
 </html>

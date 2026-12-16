@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Creamoda · Bella Chen</title>
   <link rel="stylesheet" href="css/v2.css?v=latin-font">
-  <link rel="stylesheet" href="css/case-contents.css?v=summary">
+  <link rel="stylesheet" href="css/case-contents.css?v=side">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Kosugi&amp;display=swap" rel="stylesheet">
@@ -44,6 +44,21 @@
     <p>Existing generators assume design training and can’t edit a result after it is generated. Creamoda has a guided generation flow, edits after generation, several styles per run and human support, and it connects to production.</p>
     <p class="case-summary__note">The full case study below is laid out for a wide screen. Pinch to zoom, or open it on a computer.</p>
   </section>
+  <!-- 宽屏：左侧固定的面包屑 + 章节进度，当前章节高亮 -->
+  <aside class="case-side" aria-label="On this page">
+    <p class="case-side__crumb"><a href="index.html">← Work</a><span aria-hidden="true">/</span><strong>Creamoda</strong></p>
+    <nav class="case-side__nav">
+      <a href="#Main">Overview</a>
+      <a href="#CreamodaBrief">Project brief</a>
+      <a href="#CreamodaJourney">User journey</a>
+      <a href="#CreamodaLayout">Layout</a>
+      <a href="#CreamodaLogin">Sign-in</a>
+      <a href="#CreamodaGenerate">Image generation</a>
+      <a href="#CreamodaRestyle">Restyle</a>
+      <a href="#CreamodaScreens">Screens</a>
+    </nav>
+    <a class="case-side__next" href="senidz.html">Next: Senidz →</a>
+  </aside>
   <main class="boards">
 <section class="board" id="Main"><template shadowrootmode="open"><style>:host{display:block;width:1440px} img,video{max-width:none}</style><style>
 .host-body{margin:0;background:#000}
@@ -92,14 +107,6 @@ a{color:#F5820D}a:hover{color:#F28E31}
     </div>
   </section>
 </div></div></template></section>
-    <nav class="case-contents case-contents--sidebar" aria-label="On this page">
-          <a href="#Main">Overview</a>
-          <a href="#CreamodaBrief">Project brief</a>
-          <a href="#CreamodaJourney">User journey</a>
-          <a href="#CreamodaLayout">Layout &amp; onboarding</a>
-          <a href="#CreamodaGenerate">Image generation</a>
-          <a href="#CreamodaRestyle">Restyling &amp; screens</a>
-    </nav>
 <section class="board" id="CreamodaBrief"><template shadowrootmode="open"><style>:host{display:block;width:1440px} img,video{max-width:none}</style><style>
 .host-body{margin:0;background:#000}
 a{color:#F5820D}a:hover{color:#F28E31}
@@ -497,6 +504,6 @@ a{color:#F5820D}a:hover{color:#F28E31}
   </main>
   <footer class="case-foot"><a href="index.html#work">← Back to Work</a><a href="senidz.html">Next: Senidz →</a></footer>
   <script src="js/topnav.js?v=static-nav"></script>
-  <script src="js/case-contents.js"></script>
+  <script src="js/case-contents.js?v=side"></script>
 </body>
 </html>
