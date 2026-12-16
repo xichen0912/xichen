@@ -22,7 +22,7 @@
   --phone-edge:  #222222;
 
   /* 字体 */
-  --font: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font: "Instrument Sans", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;   /* 英文用 Instrument Sans（和案例页一致），中文回落到苹方 */
 
   /* 字号阶梯（模板 45 / 30 / 25 / 24 / 20 / 18） */
   --fs-title:   clamp(32px, 3vw, 45px);

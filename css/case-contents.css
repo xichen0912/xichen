@@ -53,3 +53,22 @@
     padding: 0;
   }
 }
+
+
+/* ---------- 手机端摘要：画板按 1440 宽缩放后正文太小，窄屏先给一段可读的文字版 ---------- */
+.case-summary { display: none; }
+@media (max-width: 768px) {
+  .case-summary {
+    display: block;
+    padding: 32px 20px 36px;
+    background: #fff;
+    color: #191919;
+    font: 400 16px/1.6 "Instrument Sans", system-ui, sans-serif;
+    border-bottom: 1px solid #ededed;
+  }
+  .case-summary h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; }
+  .case-summary__meta { margin: 8px 0 0; font-size: 14px; color: #666; }
+  .case-summary p { margin: 16px 0 0; }
+  .case-summary__note { font-size: 14px; color: #666; }
+  .case-contents--inline { display: none; }
+}

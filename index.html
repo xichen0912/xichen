@@ -4,19 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bella Chen · Product Experience Designer</title>
-  <link rel="stylesheet" href="css/v2.css?v=sticky-nav">
-  <link rel="stylesheet" href="css/home.css?v=intro-labels">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v2.css?v=latin-font">
+  <link rel="stylesheet" href="css/home.css?v=plain">
 </head>
 <body id="top">
-
-  <!-- 开场加载页：项目卡片从右向左横穿，百分比走完后整屏向左滑出 -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__labels mono">
-      <span>[ Bella Chen · Portfolio ]</span>
-      <span>[ <span class="loader__pct">000</span> Percent ]</span>
-    </div>
-    <div class="loader__strip"></div>
-  </div>
 
   <header class="topnav">
     <div class="topnav__bar">
@@ -40,59 +33,49 @@
 
   <main>
     <section class="hero">
-      <p class="hero__meta mono">
-        <span class="slide-in" style="--i:0">[ Product experience designer ]</span>
-        <span class="slide-in" style="--i:1">[ Berkeley, CA ]</span>
-        <span class="slide-in" style="--i:2">[ Portfolio 2026 ]</span>
-      </p>
-      <h1><span class="slide-in" style="--i:2">Bella</span> <span class="slide-in" style="--i:3">Chen</span></h1>
-      <p class="hero__sub"><span class="slide-in" style="--i:5">Product experience designer shipping AI products, from AI knowledge bases to enterprise tools, grounded in UX research and usability testing.<br>Master of Design at UC Berkeley.<span class="hero__prev">Previously at <img class="inline-logo" src="assets/logo-tencent-en.png" alt="Tencent" width="547" height="96"></span></span></p>
+      <h1><span class="slide-in" style="--i:0">Bella</span> <span class="slide-in" style="--i:1">Chen</span></h1>
+      <p class="hero__sub"><span class="slide-in" style="--i:3">Product experience designer working on AI tools, most recently an AI knowledge base and an AI work agent.<br>Master of Design student at UC Berkeley.<span class="hero__prev">Previously at <img class="inline-logo" src="assets/logo-tencent-en.png" alt="Tencent" width="547" height="96"></span></span></p>
       <!-- 下滑提示：圆形箭头按钮，点击滚到作品区 -->
       <a class="scroll-cue" href="#work" aria-label="Scroll to projects">
-        <span class="scroll-cue__label mono">[ See work ]</span>
         <span class="scroll-cue__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
       </a>
     </section>
 
-    <!-- 作品：两列网格（卡片样式参考 georgialyu.com），宽度与首屏对齐；滚动到时从右侧依次滑入 -->
+    <!-- 作品：两列网格，封面用真实界面 -->
     <section class="work" id="work">
-      <p class="work__label mono"><span>[ Projects ]</span><span>[ 04 ]</span></p>
+      <h2 class="work__label">Selected work</h2>
       <div class="projects">
-        <a class="proj" href="workbuddy.html" data-num="01">
-          <div class="proj__visual"><div class="ph mono"><img src="assets/workbuddy-cover.png" alt="WorkBuddy logo on a dark background" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div></div>
-          <p class="proj__num mono">[ 01 / 04 ]</p>
+        <a class="proj" href="workbuddy.html">
+          <div class="proj__visual"><div class="ph"><img src="assets/cover-workbuddy.jpg" alt="WorkBuddy desktop app with the plan and credit balance shown from the account menu" width="1600" height="1000"></div></div>
           <div class="proj__row">
             <h3 class="proj__name">WorkBuddy In-app Upgrade</h3>
-            <div class="proj__tags"><span>Pricing</span><span>Payments</span></div>
+            <div class="proj__tags"><span>Tencent</span><span>Proposal</span></div>
           </div>
-          <p class="proj__desc">A design proposal that moves payment from a third-level page into the main desktop interface.</p>
+          <p class="proj__desc">A proposal that moves upgrade and top-up from a third-level settings page into the main desktop interface.</p>
         </a>
-        <a class="proj" href="ima-subfolder.html" data-num="02">
-          <div class="proj__visual"><div class="ph mono" style="background:#fff"><img src="assets/ima-white-cover.png" alt="ima copilot cover" width="1448" height="1086" style="width:71%;height:auto;display:block"></div></div>
-          <p class="proj__num mono">[ 02 / 04 ]</p>
+        <a class="proj" href="ima-subfolder.html">
+          <div class="proj__visual"><div class="ph"><img src="assets/cover-ima.jpg" alt="ima picker with a folder selected inside a knowledge base" width="1600" height="1000"></div></div>
           <div class="proj__row">
             <h3 class="proj__name">ima Subfolder Saving</h3>
-            <div class="proj__tags"><span>Knowledge base</span><span>IA</span></div>
+            <div class="proj__tags"><span>Tencent</span><span>Shipped</span></div>
           </div>
-          <p class="proj__desc">Save straight into the right folder from the picker people already use.</p>
+          <p class="proj__desc">Pick the folder while you save, inside the picker people already use.</p>
         </a>
-        <a class="proj" href="creamoda.html" data-num="03">
-          <div class="proj__visual"><div class="ph mono"><img src="assets/fcb7f2424c.jpg" alt="Creamoda on a laptop" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div></div>
-          <p class="proj__num mono">[ 03 / 04 ]</p>
+        <a class="proj" href="creamoda.html">
+          <div class="proj__visual"><div class="ph"><img src="assets/fcb7f2424c.jpg" alt="Creamoda on a laptop"></div></div>
           <div class="proj__row">
             <h3 class="proj__name">Creamoda</h3>
             <div class="proj__tags"><span>AI</span><span>Web app</span></div>
           </div>
           <p class="proj__desc">An AI apparel platform that takes non-designers from idea to production-ready garment.</p>
         </a>
-        <a class="proj" href="senidz.html" data-num="04">
-          <div class="proj__visual"><div class="ph"><img src="assets/senidz-cover.png" alt="Senidz virtual cat and wordmark" width="1448" height="1086" style="width:100%;height:100%;object-fit:cover;display:block"></div></div>
-          <p class="proj__num mono">[ 04 / 04 ]</p>
+        <a class="proj" href="senidz.html">
+          <div class="proj__visual"><div class="ph"><img src="assets/cover-senidz.jpg" alt="Senidz app screens: pet chat, health data and daily goals" width="1600" height="1000"></div></div>
           <div class="proj__row">
             <h3 class="proj__name">Senidz</h3>
-            <div class="proj__tags"><span>Mobile</span><span>Health</span><span>Research</span></div>
+            <div class="proj__tags"><span>Mobile</span><span>Research</span></div>
           </div>
-          <p class="proj__desc">A virtual pet app for older adults, evaluated using SUS.</p>
+          <p class="proj__desc">A virtual pet app for older adults living alone, tested with 8 participants using SUS.</p>
         </a>
 <!-- iOA 项目先隐藏
         <a class="proj" href="chapter-01-v2.html" data-num="05">
@@ -105,16 +88,15 @@
         </a>
         -->
       </div>
-      <p class="work__label mono"><a href="about.html">[ More about me → ]</a></p>
     </section>
 
     <footer class="home-foot">
       <a class="big" href="about.html">About me →</a>
-      <p class="mono"><a href="mailto:xichen0806@berkeley.edu">xichen0806@berkeley.edu</a></p>
+      <p class="home-foot__mail"><a href="mailto:xichen0806@berkeley.edu">xichen0806@berkeley.edu</a></p>
     </footer>
   </main>
 
   <script src="js/topnav.js?v=static-nav"></script>
-  <script src="js/home.js?v=intro-labels"></script>
+  <script src="js/home.js?v=plain"></script>
 </body>
 </html>
