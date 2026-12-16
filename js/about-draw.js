@@ -51,7 +51,7 @@
 
   let rings = [], ready = reduce, raf = 0, crayon = null, angle = 0, home = [0, 0], rest = [0, 0];
   let key = 'home', shownKey = '', arriveAt = 0, last = 0;
-  const DUR = 700;                                   // 一个圈画多久（毫秒）
+  const DUR = 450;                                   // 一个圈画多久（毫秒）
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
   function build() {
@@ -73,7 +73,7 @@
     const pad = Math.min(30, Math.max(8, (W - g.w) / 2 - 10));          // 窄屏上圈不能出屏
     const gry = g.h / 2 + 14;
     const fin = mk('draw__ring', smooth(loop(g.x + g.w / 2, g.y + g.h / 2, g.w / 2 + pad, gry, 99)));
-    fin.at = g.y - innerHeight * .25;
+    fin.at = g.y + g.h / 2;
     rings.push(fin);
     // 重算（改窗口大小、字体加载完）时保留已经画好的圈
     rings.forEach((r, i) => { if (old[i]) { r.t = old[i].t; r.want = old[i].want; } });
@@ -91,9 +91,9 @@
     update();
   }
 
-  // 圈的触发线在视口 62% 处；滚到底时全部画上
+  // 圈的触发线在视口 85% 处：词刚进入视野就开始画；滚到底时全部画上
   function update() {
-    const tip = scrollY + innerHeight * .62;
+    const tip = scrollY + innerHeight * .85;
     const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
     rings.forEach(r => { r.want = reduce || (ready && (tip >= r.at || atBottom)) ? 1 : 0; if (reduce) r.t = 1; });
     if (!raf) raf = requestAnimationFrame(step);
@@ -110,7 +110,7 @@
     let busy = false;
     // 蜡笔换地方：先淡出，再到新位置淡入，不在文字上飞来飞去
     if (key !== shownKey) {
-      if (!arriveAt) { arriveAt = now + (shownKey && shownKey !== 'away' && !reduce ? 200 : 0); crayon.classList.remove('is-on'); }
+      if (!arriveAt) { arriveAt = now + (shownKey && shownKey !== 'away' && !reduce ? 90 : 0); crayon.classList.remove('is-on'); }
       if (now >= arriveAt) { shownKey = key; arriveAt = 0; angle = key[0] === 'r' ? -20 : 0; }
       busy = true;
     }
