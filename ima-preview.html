@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ima Subfolder Saving · Bella Chen</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v2.css?v=latin-font">
+  <link rel="stylesheet" href="css/case.css?v=1">
+</head>
+<body id="top">
+  <header class="topnav topnav--light">
+    <div class="topnav__bar">
+      <a class="topnav__brand" href="index.html" aria-label="Bella Chen home">
+        <span>Bella Chen</span>
+      </a>
+      <div class="topnav__right">
+        <button class="topnav__more" type="button" aria-expanded="false" aria-controls="site-links">Menu</button>
+        <div class="topnav__links" id="site-links">
+          <nav class="topnav__nav" aria-label="Site">
+            <a href="index.html#work" aria-current="page">Work</a>
+            <a href="about.html">About</a>
+            <a href="files/Xi_Chen_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+          </nav>
+          <span class="topnav__sep" aria-hidden="true"></span>
+          <a class="topnav__cta" href="creamoda.html">Creamoda →</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- 宽屏：左侧固定的面包屑 + 章节进度 -->
+  <aside class="case-side" aria-label="On this page">
+    <p class="case-side__crumb"><a href="index.html">← Work</a><span aria-hidden="true">/</span><strong>ima</strong></p>
+    <nav class="case-side__nav">
+      <a href="#overview">Overview</a>
+      <a href="#decision">The decision</a>
+      <a href="#flow">Save flow</a>
+      <a href="#entry">Entry points</a>
+      <a href="#states">Picker states</a>
+      <a href="#edge">Edge cases</a>
+      <a href="#outcome">Outcome</a>
+    </nav>
+    <a class="case-side__next" href="creamoda.html">Next: Creamoda →</a>
+  </aside>
+
+  <main class="case">
+    <header>
+      <p class="case__kicker">ima · Tencent</p>
+      <h1>Choosing a folder at the moment of saving</h1>
+      <dl class="case__meta">
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Role</dt><dd>Product design intern</dd></div>
+        <div><dt>Team</dt><dd>With one other design intern</dd></div>
+        <div><dt>Status</dt><dd>Shipped on desktop</dd></div>
+      </dl>
+      <p class="case__note">Screenshots are from the Chinese release, with item names translated. Some details are modified or omitted due to NDA.</p>
+    </header>
+
+    <section id="overview" style="margin-top: 56px">
+      <h2>Saving was one step. Filing was a second one.</h2>
+      <p>ima is Tencent’s AI knowledge base. People save web pages, files and notes into it, then ask questions across them. When I joined, saving only let you choose a knowledge base, and anything that belonged in a folder had to be moved there afterwards.</p>
+      <p>I designed this with one other design intern. It was a small feature, and the two of us made most of the design calls.</p>
+
+      <figure class="fig">
+        <div class="fig__stage">
+          <div class="demo">
+            <div class="picker" role="group" aria-label="Add to knowledge base, rebuilt demo">
+              <div class="picker__title">Add to knowledge base</div>
+          <div class="picker__group">Personal</div>
+          <div class="picker__row" data-base-row="1"><button class="picker__pick" type="button" aria-pressed="false" data-name="My knowledge base"><span class="picker__icon" aria-hidden="true"></span><span>My knowledge base</span></button><button class="picker__chev" type="button" aria-expanded="false" aria-controls="pk-f1" data-base="My knowledge base" aria-label="Show folders in My knowledge base"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#767676" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="picker__mark"></span></div>
+          <div id="pk-f1" hidden>
+            <div class="picker__row picker__row--folder" data-parent="1"><button class="picker__pick" type="button" aria-pressed="false" data-name="Project Notes"><svg class="picker__icon picker__icon--folder" width="18" height="15" viewBox="0 0 18 15" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#CFEDE0" stroke="#9ED6C1" stroke-width="1"/></svg><span>Project Notes</span></button><span class="picker__mark"></span></div>
+            <div class="picker__row picker__row--folder" data-parent="1"><button class="picker__pick" type="button" aria-pressed="false" data-name="Research Docs"><svg class="picker__icon picker__icon--folder" width="18" height="15" viewBox="0 0 18 15" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#CFEDE0" stroke="#9ED6C1" stroke-width="1"/></svg><span>Research Docs</span></button><span class="picker__mark"></span></div>
+          </div>
+          <div class="picker__row" data-base-row="2"><button class="picker__pick" type="button" aria-pressed="false" data-name="Reading List"><span class="picker__icon" aria-hidden="true"></span><span>Reading List</span></button><span class="picker__mark"></span></div>
+          <div class="picker__group">Shared</div>
+          <div class="picker__row" data-base-row="3"><button class="picker__pick" type="button" aria-pressed="false" data-name="Team Wiki"><span class="picker__icon" aria-hidden="true"></span><span>Team Wiki</span></button><span class="picker__mark"></span></div>
+          <div class="picker__row" data-base-row="4"><button class="picker__pick" type="button" aria-pressed="false" data-name="Product Specs"><span class="picker__icon" aria-hidden="true"></span><span>Product Specs</span></button><button class="picker__chev" type="button" aria-expanded="false" aria-controls="pk-f4" data-base="Product Specs" aria-label="Show folders in Product Specs"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#767676" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="picker__mark"></span></div>
+          <div id="pk-f4" hidden>
+            <div class="picker__row picker__row--folder" data-parent="4"><button class="picker__pick" type="button" aria-pressed="false" data-name="Drafts"><svg class="picker__icon picker__icon--folder" width="18" height="15" viewBox="0 0 18 15" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#CFEDE0" stroke="#9ED6C1" stroke-width="1"/></svg><span>Drafts</span></button><span class="picker__mark"></span></div>
+            <div class="picker__row picker__row--folder" data-parent="4"><button class="picker__pick" type="button" aria-pressed="false" data-name="Reviewed"><svg class="picker__icon picker__icon--folder" width="18" height="15" viewBox="0 0 18 15" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#CFEDE0" stroke="#9ED6C1" stroke-width="1"/></svg><span>Reviewed</span></button><span class="picker__mark"></span></div>
+          </div>
+          <div class="picker__row" data-base-row="5"><button class="picker__pick" type="button" aria-pressed="false" data-name="Design Assets"><span class="picker__icon" aria-hidden="true"></span><span>Design Assets</span></button><span class="picker__mark"></span></div>
+          <div class="picker__group">Subscribed</div>
+          <div class="picker__row" data-base-row="6"><button class="picker__pick" type="button" aria-pressed="false" data-name="Onboarding Guide"><span class="picker__icon" aria-hidden="true"></span><span>Onboarding Guide</span></button><span class="picker__mark"></span></div>
+          <div class="picker__row" data-base-row="7"><button class="picker__pick" type="button" aria-pressed="false" data-name="Industry Reports"><span class="picker__icon" aria-hidden="true"></span><span>Industry Reports</span></button><span class="picker__mark"></span></div>
+            </div>
+            <div class="demo__toast" aria-live="polite"><span class="toast"></span></div>
+            <button class="demo__ctrl" type="button">Pause demo</button>
+          </div>
+        </div>
+        <figcaption><strong>Try it.</strong> This is a rebuilt demo of the picker. Open a knowledge base with the arrow, then pick a folder.</figcaption>
+      </figure>
+
+      <div class="pair">
+        <div class="kcard"><p class="kcard__label">Before</p><h3>Filing was a second task</h3><p>You saved to a knowledge base, then went back and moved the item into its folder.</p></div>
+        <div class="kcard kcard--key"><p class="kcard__label">After</p><h3>Pick the folder as you save</h3><p>Folders open inside the same picker. Saving and filing are one action.</p></div>
+      </div>
+    </section>
+
+    <section id="decision">
+      <h2>I kept folder choice inside the picker</h2>
+      <p>I looked at how Notion, Google Drive and iOS Files handle this. All three move folder choice into a separate view, which works when you tidy up now and then.</p>
+      <p>Saving to ima is quick and people do it often, and I didn’t want a second screen in the middle of it. We kept the picker people already knew and let folders open inside it.</p>
+      <div class="pair">
+        <div class="kcard"><p class="kcard__label">Notion, Google Drive, iOS Files</p><h3>A separate view for folders</h3><p>Fine for tidying up now and then.</p></div>
+        <div class="kcard kcard--key"><p class="kcard__label">ima</p><h3>Folders inside the picker</h3><p>Better for a save that takes a second and happens often.</p></div>
+      </div>
+      <ul class="points">
+        <li><strong>Opens in place</strong><span>Folders unfold under their knowledge base. No new view.</span></li>
+        <li><strong>One step in</strong><span>An indent shows which base a folder belongs to.</span></li>
+        <li><strong>Base stays checked</strong><span>The knowledge base is still the main choice.</span></li>
+        <li><strong>Dot marks the folder</strong><span>The picked folder is highlighted too.</span></li>
+      </ul>
+      <!-- TODO（Bella）：这里补「三个方案」对比。原文件没有的话用低保真线框重画另外两个方案，各配一句为什么没选。 -->
+    </section>
+
+    <section id="flow">
+      <h2>Two entry points, one picker</h2>
+      <p>The outlined steps are new. Everything else works as it did before.</p>
+      <figure class="fig">
+        <div class="fig__stage fig__stage--plain">
+          <div class="flow">
+            <div class="flow__col">
+              <div class="step"><em>Entry</em><strong>Web page</strong><span>Toolbar: Add to knowledge base</span></div>
+              <div class="step"><em>Entry</em><strong>Note</strong><span>Right-click: Add to knowledge base</span></div>
+            </div>
+            <div class="flow__arrow" aria-hidden="true"></div>
+            <div class="flow__col">
+              <div class="step"><strong>Picker opens</strong><span>Same list of knowledge bases as before</span></div>
+              <div class="step"><strong>Choose a base</strong><span>Personal, shared or subscribed</span></div>
+            </div>
+            <div class="flow__arrow" aria-hidden="true"></div>
+            <div class="flow__col">
+              <div class="step step--new"><em>Has folders</em><strong>Expand and pick</strong><span>The arrow opens folders in place</span></div>
+              <div class="step step--new"><strong>Saved to folder</strong><span>A toast confirms the location</span></div>
+              <div class="step"><em>No folders</em><strong>Saved to base</strong><span>Same as before, no extra step</span></div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="entry">
+      <h2>It works the same from a web page and from a note</h2>
+      <p>These are the two places people save from most on desktop. Both open the same picker.</p>
+      <figure class="fig">
+        <div class="fig__stage"><img class="fig__shot" src="assets/b6ff2039a3.png" alt="ima browser with the picker open under the toolbar button" width="1340" height="804"></div>
+        <figcaption><strong>Web page.</strong> In the ima browser, Add to knowledge base sits in the toolbar. The picker drops down under it.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="fig__stage"><img class="fig__shot" src="assets/a40f561e96.png" alt="ima Notes with the right-click menu and the picker open beside it" width="1340" height="804"></div>
+        <figcaption><strong>Note.</strong> In ima Notes, the same option is in the right-click menu. The picker opens beside it.</figcaption>
+      </figure>
+    </section>
+
+    <section id="states">
+      <h2>The picker looks the same until you expand a knowledge base</h2>
+      <p>I didn’t want to change the picker for people who never use folders. Once a folder is picked, a toast names it.</p>
+      <figure class="fig">
+        <div class="fig__stage fig__stage--plain">
+          <div class="states">
+            <figure><img src="assets/daf32283cd.png" alt="Picker showing knowledge bases only" width="194" height="236"><figcaption><strong>Same list as before</strong>Knowledge bases only, grouped by owner.</figcaption></figure>
+            <figure><img src="assets/0399cc1654.png" alt="Picker with an arrow shown on the hovered knowledge base" width="194" height="236"><figcaption><strong>Hover to reveal</strong>An arrow appears when folders exist.</figcaption></figure>
+            <figure><img src="assets/23e3e03588.png" alt="Picker with folders indented under a knowledge base" width="194" height="236"><figcaption><strong>Expand and pick</strong>Folders indent under their knowledge base.</figcaption></figure>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="edge">
+      <h2>Two cases that could break a small picker</h2>
+      <p>Folders nested several levels deep, and a list longer than the picker itself.</p>
+      <figure class="fig">
+        <div class="fig__stage fig__stage--plain">
+          <div class="states states--two">
+            <figure><img src="assets/28ea1fc710.png" alt="Picker with folders nested three levels deep" width="194" height="476"><figcaption><strong>Nested folders</strong>Each level indents a little further, and the parent stays in view.</figcaption></figure>
+            <figure><img src="assets/e3e3a90cee.png" alt="Picker scrolled to the end of a long list" width="194" height="476"><figcaption><strong>Long lists</strong>The list caps its height and scrolls.</figcaption></figure>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="outcome">
+      <h2>The simplest of three options shipped</h2>
+      <p>We proposed three options. The most streamlined one, the version on this page, was chosen and shipped on desktop.</p>
+      <p>What I would measure next: the share of saves that go straight into a folder, and how often people still move an item after saving it.</p>
+      <!-- TODO（Bella）：如果有上线后的数据或反馈，替换上面第二段。 -->
+    </section>
+
+    <footer class="case__foot"><a href="index.html">← Back to work</a><a href="creamoda.html">Next: Creamoda →</a></footer>
+  </main>
+
+  <script src="js/topnav.js?v=static-nav"></script>
+  <script src="js/case.js?v=1"></script>
+</body>
+</html>
