@@ -45,7 +45,7 @@
 .intro { grid-column: 2 / 4; }
 .intro p { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--fg); }
 .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-top: 18px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
-.tags li + li::before { content: ""; display: inline-block; width: 1px; height: 12px; margin: 0 14px; vertical-align: -1px; background: rgba(255, 255, 255, .2); }
+.tags li + li::before { content: ""; display: inline-block; width: 1px; height: 12px; margin: 0 14px; vertical-align: -1px; background: var(--line); }
 .cv-link { display: inline-flex; gap: 4px; margin-top: 28px; font-size: 15px; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
 .cv-link:hover { color: var(--accent-soft); border-color: currentColor; }
 
@@ -94,4 +94,12 @@
 @media print {
   .reveal, .hello h1 .w { opacity: 1; transform: none; filter: none; }
   .hello { min-height: auto; }
+}
+
+/* ---------- 白底（和首页、案例页一致）：覆盖 v2.css 的深色变量 ---------- */
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF; --surface: #F5F5F5;
+  --fg: #191919; --fg-soft: #4D4D4D; --fg-muted: #6F6F6F;
+  --line: #E9E9E9; --accent-soft: #A34E00;
 }
