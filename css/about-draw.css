@@ -16,13 +16,13 @@ body { position: relative; }
 .draw path { fill: none; stroke: var(--crayon); stroke-linecap: round; stroke-linejoin: round; }
 .draw__line { stroke-width: 4; opacity: .92; }
 .draw__line--soft { stroke-width: 7; opacity: .22; transform: translate(1.2px, 1px); }
-.draw__ring { stroke-width: 3.2; opacity: .9; transition: stroke-dashoffset .7s cubic-bezier(.4, 0, .2, 1); }
+.draw__ring { stroke-width: 3.2; opacity: .9; }
 
 /* 蜡笔：笔尖深一点，笔身浅一点，中间一圈包装纸 */
 .draw .draw__crayon-tip { fill: var(--crayon); stroke: none; }
 .draw .draw__crayon-body { fill: #F9B46A; stroke: none; }
 .draw .draw__crayon-wrap { fill: var(--crayon); stroke: none; }
-.draw__crayon { opacity: 0; transition: opacity .3s; }
+.draw__crayon { opacity: 0; transition: opacity .18s; }
 .draw__crayon.is-on { opacity: 1; }
 
 [data-ring] { white-space: nowrap; }
