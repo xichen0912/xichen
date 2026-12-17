@@ -1,0 +1,107 @@
+/* ==========================================================================
+   home.css — 首页（白底）。左侧简介固定，右侧 2×2 作品网格。
+   字体 Instrument Sans（和案例页一致），中文回落到苹方。橙色只用于悬停。
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF; --fg: #191919; --fg-soft: #4D4D4D; --fg-muted: #6F6F6F;
+  --line: #E9E9E9; --accent: #F5820D; --accent-text: #A34E00;
+  --pad: clamp(20px, 3.4vw, 48px);
+  --font: "Instrument Sans", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2 { margin: 0; }
+img { display: block; max-width: 100%; }
+
+.home {
+  display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  max-width: 1440px; margin-inline: auto; padding: var(--pad);
+}
+
+/* ---------- 左侧简介：滚动时固定 ---------- */
+.side { position: sticky; top: var(--pad); align-self: start; display: flex; flex-direction: column; gap: 14px; }
+.side__name { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 10px; }
+.side__intro { color: var(--fg-soft); max-width: 26em; }
+.inline-logo { display: inline-block; height: .72em; width: auto; vertical-align: baseline; margin-left: .1em; filter: invert(1); }
+.side__nav { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 18px; }
+.side__nav a { color: var(--fg); border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: color .2s, border-color .2s; }
+.side__nav a:hover { color: var(--accent-text); border-color: var(--accent); }
+
+/* ---------- 右侧作品：2×2，一屏放完 ---------- */
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(16px, 1.8vw, 24px); }
+.proj { display: flex; flex-direction: column; gap: 10px; }
+.proj__visual { aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #F5F5F5; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
+.proj__visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.proj:hover .proj__visual img { transform: scale(1.03); }
+.proj__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 2px; }
+.proj__name { font-size: 17px; font-weight: 600; line-height: 1.3; transition: color .2s; }
+.proj:hover .proj__name { color: var(--accent-text); }
+.proj__meta { flex: none; font-size: 14px; color: var(--fg-muted); white-space: nowrap; }
+.proj__desc { font-size: 15px; line-height: 1.45; color: var(--fg-soft); margin-top: -4px; }
+
+.mbar, .mfoot, .work__label { display: none; }
+
+/* ==========================================================================
+   手机端（≤860px）。规范见 DESIGN.md「手机端」。
+   层级：顶栏 → 一句话介绍（大字）→ Selected work → 项目（封面 / 属性 / 标题 / 一句话）→ 页尾联系方式
+   项目内部间距小（8–16），项目之间间距大（40 + 分隔线 + 40），靠远近分组。
+   ========================================================================== */
+@media (max-width: 860px) {
+  :root { --pad: 20px; }
+  body { font-size: 16px; line-height: 1.55; }
+  .home { grid-template-columns: 1fr; gap: 0; padding: 0 var(--pad); }
+
+  /* 顶栏：吸顶 */
+  .mbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 52px; padding: 0 var(--pad);
+    background: rgba(255, 255, 255, .92);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .mbar__name { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .mbar__nav { display: flex; gap: 4px; margin-right: -10px; }
+  .mbar__nav a { padding: 12px 10px; font-size: 15px; color: var(--fg-soft); }
+
+  /* 介绍：第一句是整页最大的字 */
+  .side { position: static; gap: 14px; padding: 44px 0 48px; }
+  .side__name, .side__nav { display: none; }
+  .side__intro { max-width: none; }
+  .side__intro:first-of-type { font-size: 26px; line-height: 1.24; font-weight: 600; letter-spacing: -.018em; color: var(--fg); text-wrap: balance; }
+  .side__intro + .side__intro { font-size: 16px; color: var(--fg-muted); }
+
+  /* 作品 */
+  .work { grid-template-columns: 1fr; gap: 0; }
+  .work__label { display: block; padding: 14px 0; border-top: 1px solid var(--fg); font-size: 14px; font-weight: 500; color: var(--fg); }
+  .proj { gap: 0; padding: 0 0 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
+  .proj:last-child { margin-bottom: 0; border-bottom: 0; padding-bottom: 56px; }
+  .proj__visual { border-radius: 12px; }
+  .proj__row { flex-direction: column-reverse; align-items: flex-start; gap: 6px; margin-top: 18px; }
+  .proj__meta { font-size: 13px; line-height: 1.3; color: var(--fg-muted); white-space: normal; }
+  .proj__name { font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -.012em; padding-right: 36px; position: relative; width: 100%; }
+  .proj__name::after {   /* 进入案例的提示 */
+    content: ""; position: absolute; right: 0; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%;
+    background: #F2F2F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191919' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 14px no-repeat;
+  }
+  .proj__desc { font-size: 16px; line-height: 1.5; color: var(--fg-soft); margin-top: 8px; max-width: 34em; }
+  .proj:active .proj__visual { opacity: .9; }
+
+  /* 页尾 */
+  .mfoot { display: block; padding: 40px var(--pad) 48px; background: #F7F7F7; }
+  .mfoot__lead { font-size: 14px; color: var(--fg-muted); }
+  .mfoot__mail { display: inline-block; margin-top: 8px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; border-bottom: 1px solid var(--fg); padding-bottom: 2px; overflow-wrap: anywhere; }
+  .mfoot__nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 24px; }
+  .mfoot__nav a { padding: 10px 0; font-size: 15px; color: var(--fg-soft); }
+}
+@media (min-width: 561px) and (max-width: 860px) {
+  /* 平板竖屏：作品两列，仍然用分隔线分行 */
+  .work { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .work__label { grid-column: 1 / -1; }
+  .proj { border-bottom: 0; margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .proj__visual img { transition: none; } }

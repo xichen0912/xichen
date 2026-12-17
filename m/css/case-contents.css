@@ -1,0 +1,115 @@
+/* 案例页：画板按 1440 宽设计，整体缩放到内容栏宽度 */
+.boards > .board {
+  zoom: var(--board-scale, 1);
+  scroll-margin-top: 88px;
+}
+
+/* ---------- 左侧章节进度（宽屏才出现）---------- */
+.case-side { display: none; }
+
+@media (min-width: 1100px) {
+  :root {
+    --side: 248px;
+    /* 内容栏：比整屏窄，左右留白；上限 1120，保证缩放后正文仍然可读 */
+    --col: min(calc(100vw - var(--side) - 56px), 1120px);
+    --col-left: calc(var(--side) + (100vw - var(--side) - var(--col)) / 2);
+  }
+  .topnav { display: none; }          /* 导航并入左栏 */
+  .boards > .board { scroll-margin-top: 24px; }
+  .boards { width: var(--col) !important; margin: 32px 0 0 var(--col-left) !important; border-radius: 14px; overflow: hidden; }
+  .case-foot { display: none !important; }   /* “下一个”在左栏底部 */
+  body { padding-bottom: 64px; }
+
+  .case-side {
+    position: fixed; inset: 0 auto 0 0; width: var(--side);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 30px 20px 30px 28px;
+    font: 400 15px/1.4 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    color: #8A8A8A;
+  }
+  .case-side a { color: inherit; text-decoration: none; transition: color .2s; }
+  .case-side a:hover { color: #191919; }
+  .case-side__crumb { margin: 0; display: flex; gap: 8px; font-size: 16px; }
+  .case-side__crumb strong { font-weight: 500; color: #191919; }
+  .case-side__nav { display: flex; flex-direction: column; gap: 12px; }
+  .case-side__nav a { position: relative; }
+  .case-side__nav a[aria-current] { color: #A34E00; }
+  .case-side__nav a[aria-current]::before {
+    content: ""; position: absolute; left: -14px; top: .55em;
+    width: 5px; height: 5px; background: #F5820D;
+  }
+  .case-side__next { font-size: 14px; }
+}
+
+/* ---------- 手机端摘要：画板按 1440 宽缩放后正文太小，窄屏先给一段可读的文字版 ---------- */
+.case-summary { display: none; }
+@media (max-width: 768px) {
+  .case-summary {
+    display: block;
+    padding: 32px 20px 36px;
+    background: #fff;
+    color: #191919;
+    font: 400 16px/1.6 "Instrument Sans", system-ui, sans-serif;
+    border-bottom: 1px solid #ededed;
+  }
+  .case-summary h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; }
+  .case-summary__meta { margin: 8px 0 0; font-size: 14px; color: #666; }
+  .case-summary p { margin: 16px 0 0; }
+  .case-summary__note { font-size: 14px; color: #666; }
+}
+
+/* ==========================================================================
+   手机端（≤768px）：画板不再整体缩小，由 js/case-mobile.js 重排成单栏。
+   规范见 DESIGN.md「手机端」一节。
+   ========================================================================== */
+html.cm-measuring .boards > .board { zoom: 1 !important; }
+@media (max-width: 768px) {
+  /* cm-on 由 case-mobile.js 加上；脚本没跑起来时保留原来的整体缩放 + 文字摘要 */
+  .boards > .board { scroll-margin-top: 52px; }
+  html.cm-on .boards > .board { zoom: 1; }
+  .boards { overflow: hidden; }
+  html.cm-on .case-summary { display: none; }
+
+  /* 章节条：吸顶，横向滑动，当前章节高亮 */
+  .case-side {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center;
+    height: 48px; padding: 0;
+    background: rgba(255, 255, 255, .92);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid #E9E9E9;
+    font: 400 14px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    color: #6F6F6F;
+  }
+  .case-side a { color: inherit; text-decoration: none; }
+  .case-side__crumb { flex: none; margin: 0; padding: 0 12px 0 20px; height: 100%; display: flex; align-items: center; border-right: 1px solid #E9E9E9; }
+  .case-side__crumb a { color: #191919; font-weight: 500; display: flex; align-items: center; height: 100%; }
+  .case-side__crumb span, .case-side__crumb strong { display: none; }
+  .case-side__nav {
+    flex: 1; min-width: 0; height: 100%;
+    display: flex; align-items: center; gap: 4px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 0 20px 0 8px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .case-side__nav::-webkit-scrollbar { display: none; }
+  .case-side__nav a { flex: none; padding: 9px 10px; border-radius: 999px; white-space: nowrap; }
+  .case-side__nav a[aria-current] { color: #191919; font-weight: 500; background: #F2F2F2; }
+  .case-side__next { display: none; }
+
+  /* 页尾：下一个项目是主操作 */
+  .case-foot {
+    flex-direction: column-reverse !important; align-items: stretch !important; gap: 12px;
+    padding: 40px 20px 56px !important;
+    border-top: 1px solid #E9E9E9;
+  }
+  .case-foot a { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 20px; border-radius: 14px; font-size: 16px !important; }
+  .case-foot a:last-child { background: #191919; color: #fff !important; font-weight: 500; }
+  .case-foot a:first-child { color: #4D4D4D !important; justify-content: center; min-height: 44px; }
+}
+
+@media (max-width: 768px) {
+  /* 手机上只留一条吸顶栏（章节条），站点导航跟着页面滚走 */
+  .topnav { position: relative; }
+}
