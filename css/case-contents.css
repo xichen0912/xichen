@@ -65,7 +65,7 @@
 html.cm-measuring .boards > .board { zoom: 1 !important; }
 @media (max-width: 768px) {
   /* cm-on 由 case-mobile.js 加上；脚本没跑起来时保留原来的整体缩放 + 文字摘要 */
-  .boards > .board { scroll-margin-top: 52px; }
+  .boards > .board { scroll-margin-top: 44px; }
   html.cm-on .boards > .board { zoom: 1; }
   .boards { overflow: hidden; }
   html.cm-on .case-summary { display: none; }
@@ -74,11 +74,11 @@ html.cm-measuring .boards > .board { zoom: 1 !important; }
   .case-side {
     position: sticky; top: 0; z-index: 40;
     display: flex; align-items: center;
-    height: 48px; padding: 0;
+    height: 44px; padding: 0;
     background: rgba(255, 255, 255, .92);
     -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid #E9E9E9;
-    font: 400 14px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    font: 400 13px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
     color: #6F6F6F;
   }
   .case-side a { color: inherit; text-decoration: none; }
@@ -101,15 +101,22 @@ html.cm-measuring .boards > .board { zoom: 1 !important; }
   /* 页尾：下一个项目是主操作 */
   .case-foot {
     flex-direction: column-reverse !important; align-items: stretch !important; gap: 12px;
-    padding: 40px 20px 56px !important;
+    padding: 28px 20px 20px !important;
     border-top: 1px solid #E9E9E9;
   }
-  .case-foot a { display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 20px; border-radius: 14px; font-size: 16px !important; }
+  .case-foot a { display: flex; justify-content: space-between; align-items: center; min-height: 50px; padding: 0 18px; border-radius: 12px; font-size: 15px !important; }
   .case-foot a:last-child { background: #191919; color: #fff !important; font-weight: 500; }
   .case-foot a:first-child { color: #4D4D4D !important; justify-content: center; min-height: 44px; }
 }
 
 @media (max-width: 768px) {
-  /* 手机上只留一条吸顶栏（章节条），站点导航跟着页面滚走 */
-  .topnav { position: relative; }
+  /* 手机上只留一条栏：章节条（左边是返回首页）。站点链接放到页尾 */
+  .topnav { display: none; }
+}
+
+.case-site { display: none; }
+@media (max-width: 768px) {
+  .case-site { display: flex; gap: 20px; padding: 4px 20px 36px; font: 400 14px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; background: #fff; }
+  .case-site a { padding: 10px 0; color: #6F6F6F; text-decoration: none; }
+  .case-site a:first-child { color: #191919; font-weight: 600; margin-right: auto; }
 }
