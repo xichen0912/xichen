@@ -21,8 +21,73 @@
     .cm-fig { display: contents; }
     :host(.cm) { width: auto !important; }
     :host(.cm) .cm-fig { display: flex; justify-content: center; width: 100%; min-width: 0; align-self: stretch; position: relative; box-sizing: border-box; }
-    :host(.cm) .card, :host(.cm) .glass { padding: 16px; border-radius: 16px; }
-    :host(.cm) [class*="pill"] { font-size: 12px; padding: 5px 12px; }
+    /* 卡片：手机上不画框，只留一条顶线，省下四周的内边距 */
+    :host(.cm) .card, :host(.cm) .glass { padding: 10px 0 0; border-width: 1px 0 0; border-style: solid; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    :host(.cm) .card > p, :host(.cm) .glass > p { margin-top: 4px !important; }
+
+    /* Senidz 的白卡和标签 */
+    :host(.cm) .wc { border-radius: 14px; box-shadow: 0 2px 10px rgba(80,60,20,.05); }
+    :host(.cm) .ia { font-size: 13px; padding: 6px 12px; }
+    :host(.cm) .ph3 { margin-bottom: 8px; }
+    :host(.cm) .tg { font-size: 12px; padding: 4px 10px; margin: 0 4px 6px 0; }
+    :host(.cm) .pd { margin-top: 14px; padding-top: 12px; gap: 6px 14px; }
+
+    :host(.cm) .m-alt.msite { margin-top: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    :host(.cm) .msite b { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #FFE4D1; color: #9C4E26; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    :host(.cm) .msite span { display: block; font-size: 14px; line-height: 1.7; color: #555; }
+    :host(.cm) .tl3 { border-top: 0 !important; border-left: 2px dashed #F2B48C; gap: 14px !important; margin-top: 14px !important; margin-left: 6px; }
+    :host(.cm) .tl3 > div { padding: 0 0 0 18px !important; }
+    :host(.cm) .tl3 > div > i { left: -7.5px !important; top: 8px !important; }
+    :host(.cm) .tl3 p { margin-top: 6px !important; }
+
+    /* 横向滑动的图 */
+    :host(.cm) .cm-fig[data-scroll] { display: block; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    :host(.cm) .cm-fig[data-scroll]::-webkit-scrollbar { display: none; }
+
+    /* 流程图的手机版（HTML 里手写的 .m-alt，桌面端不显示） */
+    .m-alt { display: none; }
+    :host(.cm) .m-alt { display: block; margin-top: 20px; text-align: left; color: #191919; }
+    :host(.cm) .mf-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+    :host(.cm) .mf-box { border: 1px solid #D6D6D6; border-radius: 10px; padding: 10px 12px; background: #fff; }
+    :host(.cm) .mf-box.mf-new { border: 1.5px solid #1D1D1F; }
+    :host(.cm) .mflow b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+    :host(.cm) .mflow span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: #555; }
+    :host(.cm) .mflow span + b { margin-top: 10px; padding-top: 10px; border-top: 1px solid #E6E6E6; }
+    :host(.cm) .mflow i { display: block; margin-bottom: 2px; font-style: normal; font-size: 12px; color: #8A8A8A; }
+    :host(.cm) .mflow--wb i { color: #007A65; }
+    :host(.cm) .mf-lane { font-size: 12px; color: #8A8A8A; margin-bottom: 4px; }
+    :host(.cm) .mf-steps { list-style: none; margin: 4px 0 4px 16px; padding: 0; border-left: 1px solid #BDBDBD; }
+    :host(.cm) .mflow--wb .mf-steps { margin-left: 4px; margin-bottom: 12px; }
+    :host(.cm) .mf-steps li { position: relative; padding: 7px 0 7px 16px; }
+    :host(.cm) .mf-steps li::before { content: ""; position: absolute; left: -4.5px; top: 12px; width: 8px; height: 8px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 1.5px solid #191919; }
+
+    /* Creamoda 功能脑图：手机上是一份分级清单 */
+    :host(.cm) .mmap { display: block !important; margin-top: 4px; }
+    :host(.cm) .mmap > div:first-child { width: auto !important; height: auto !important; display: inline-flex !important; padding: 5px 12px; border-radius: 999px !important; font-size: 13px !important; letter-spacing: 0 !important; }
+    :host(.cm) .mmap > div:nth-child(2) { display: none; }
+    :host(.cm) .mmap .row, :host(.cm) .mmap .br { display: block !important; border: 0; padding: 0; }
+    :host(.cm) .mmap .n1 { width: auto; margin-top: 18px; padding: 10px 0 0; border: 0; border-top: 1px solid #1a1a1a; border-radius: 0; background: none; text-align: left; font-size: 16px; font-weight: 600; }
+    :host(.cm) .mmap .n2 { width: auto; margin-top: 12px; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; font-size: 13px; font-weight: 600; color: #8A8A8A; }
+    :host(.cm) .mmap .n3 { width: auto; margin-top: 8px; padding: 0; border: 0; border-radius: 0; font-size: 15px; font-weight: 500; color: #1a1a1a; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    :host(.cm) .mmap .tg { flex: none; margin: 0; font-size: 11px; padding: 1px 7px; }
+    :host(.cm) .mmap .d { max-width: none; margin-top: 2px; font-size: 13px; line-height: 1.4; color: #666; }
+
+    /* Creamoda 旅程图：手机上按阶段竖排 */
+    .cm-journey { display: none; }
+    :host(.cm) .cm-journey { display: block; margin-top: 20px; color: #1a1a1a; text-align: left; }
+    :host(.cm) .jm-curve { display: block; width: 100%; height: auto; background: #FFF1E3; border-radius: 12px; }
+    :host(.cm) .jm-stage { margin-top: 18px; padding-top: 10px; border-top: 1px solid #1a1a1a; }
+    :host(.cm) .jm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    :host(.cm) .jm-head h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+    :host(.cm) .jm-phase { flex: none; font-size: 12px; color: #A34E00; font-weight: 600; }
+    :host(.cm) .jm-emo { margin: 4px 0 0; font-size: 13px; line-height: 1.4; color: #666; }
+    :host(.cm) .jm-emo b { color: #1a1a1a; font-weight: 600; }
+    :host(.cm) .jm-row { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; margin-top: 8px; font-size: 14px; line-height: 1.45; color: #555; }
+    :host(.cm) .jm-row > span { font-size: 12px; color: #8A8A8A; padding-top: 2px; }
+    :host(.cm) .jm-row ol { margin: 0; padding: 0; list-style: none; }
+    :host(.cm) .jm-row.opp { margin-top: 10px; padding: 8px 10px; background: #FFF1E3; border-radius: 8px; color: #1a1a1a; grid-template-columns: 66px minmax(0, 1fr); }
+    :host(.cm) .jm-row.opp > span { color: #A34E00; }
+    :host(.cm) [class*="pill"] { font-size: 12px; padding: 4px 12px; }
     :host(.cm) .cm-fig > * { flex: none; }
     :host(.cm) .cm-fig[data-zoomable] { cursor: zoom-in; }
     :host(.cm) .cm-fig[data-zoomable]::after {
@@ -108,7 +173,8 @@
     }
     x0 = Math.max(0, x0 - 16); y0 = Math.max(0, y0 - 16); x1 = Math.min(W, x1 + 16); y1 = Math.min(H, y1 + 16);
     heads.sort((a, b) => (a.offsetTop - b.offsetTop) || (a.offsetLeft - b.offsetLeft));
-    collages.push({ el, heads, empty: x1 <= x0 || y1 <= y0, box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, W, H });
+    const alts = [...el.children].filter(c => c.classList.contains('m-alt'));
+    collages.push({ el, heads, alts, empty: alts.length > 0 || x1 <= x0 || y1 <= y0, box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, W, H });
   }
   function buildCollage(c) {
     const { el } = c;
@@ -128,11 +194,74 @@
       }
       c.notes.appendChild(copy);
     }
+    for (const a of c.alts) c.notes.appendChild(a.cloneNode(true));   // 手写的手机版图（代替拼贴）
     el.parentNode.insertBefore(c.wrap, el);
     c.wrap.append(c.notes, c.clip);
     c.clip.appendChild(c.shift);
     c.shift.appendChild(el);
     c.wrap.style.background = el.style.background || '';
+  }
+
+  // Creamoda 旅程图：从桌面的 7 列栅格读出每个阶段的内容，生成手机端的竖排版本
+  const journeys = [];
+  function buildJourney(j) {
+    const kids = [...j.el.children];
+    const phases = [];
+    const rows = {};
+    let cur = null;
+    for (const k of kids) {
+      const gc = k.style.gridColumn;
+      if (!cur && gc && k.textContent.trim()) {
+        const [a, b] = gc.split('/').map(v => parseInt(v, 10));
+        for (let c = a; c < b; c++) phases[c - 2] = k.textContent.trim();
+        continue;
+      }
+      if (k.classList.contains('rl')) { cur = k.textContent.trim(); rows[cur] = []; continue; }
+      if (cur) rows[cur].push(k);
+    }
+    const names = Object.keys(rows);
+    const titles = rows[names[0]] || [];
+    const n = titles.length;
+    const emoBox = (rows.Emotions || [])[0];
+    const emo = [];
+    if (emoBox) {
+      const texts = [...emoBox.children].filter(c => c.tagName === 'DIV' && !c.querySelector('img') && c.textContent.trim());
+      const faces = [...emoBox.children].filter(c => c.tagName === 'DIV' && c.querySelector('img'));
+      texts.forEach((t, i) => emo.push({ name: t.children[0] ? t.children[0].textContent.trim() : '', quote: t.children[1] ? t.children[1].textContent.trim() : '', y: faces[i] ? parseFloat(faces[i].style.top) : 100 }));
+    }
+    const box = document.createElement('div');
+    box.className = 'cm-journey';
+    const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    let html = '';
+    if (emo.length === n && n > 1) {
+      // 情绪曲线：位置取自原图里每个表情的高度
+      const W = 350, H = 84, ys = emo.map(e => e.y), lo = Math.min(...ys), hi = Math.max(...ys);
+      const pt = i => [W * (i + 0.5) / n, 18 + (H - 44) * ((ys[i] - lo) / ((hi - lo) || 1))];
+      let d = '';
+      for (let i = 0; i < n; i++) {
+        const [x, y] = pt(i);
+        if (!i) d += `M${x.toFixed(1)} ${y.toFixed(1)}`;
+        else { const [px, py] = pt(i - 1); const mx = (px + x) / 2; d += ` C${mx.toFixed(1)} ${py.toFixed(1)} ${mx.toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; }
+      }
+      html += `<svg class="jm-curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Emotion curve across the ${n} stages"><path d="${d}" fill="none" stroke="#F5820D" stroke-width="2.5" stroke-linecap="round"/>`;
+      for (let i = 0; i < n; i++) { const [x, y] = pt(i); html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#fff" stroke="#F5820D" stroke-width="2"/><text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" fill="#A34E00" font-family="Instrument Sans, sans-serif">${esc(emo[i].name)}</text>`; }
+      html += '</svg>';
+    }
+    for (let i = 0; i < n; i++) {
+      html += `<div class="jm-stage"><div class="jm-head"><h3>${esc(titles[i].textContent.trim())}</h3><span class="jm-phase">${esc(phases[i] || '')}</span></div>`;
+      if (emo[i]) html += `<p class="jm-emo"><b>${esc(emo[i].name)}</b> ${esc(emo[i].quote)}</p>`;
+      for (const name of names.slice(1)) {
+        if (name === 'Emotions') continue;
+        const cell = rows[name][i];
+        if (!cell) continue;
+        const opp = /^Opportun/.test(name);
+        html += `<div class="jm-row${opp ? ' opp' : ''}"><span>${esc(opp ? 'Opportunity' : name)}</span><div>${cell.innerHTML}</div></div>`;
+      }
+      html += '</div>';
+    }
+    box.innerHTML = html;
+    j.el.parentNode.insertBefore(box, j.el.nextSibling);
+    j.box = box;
   }
 
   // 带标注的画布：一张或几张图（media）+ 按坐标摆放的说明（notes）+ 引线等装饰（decor）
@@ -183,7 +312,8 @@
     const force = el.dataset ? el.dataset.m : undefined;
     if (force === 'keep') return;
     if (force === 'hide') { flows.push({ el, hide: true }); return; }
-    if (force === 'fig') { addFig(el, forced); return; }
+    if (force === 'fig' || force === 'scroll') { addFig(el, forced); figs[figs.length - 1].scroll = force === 'scroll'; return; }
+    if (force === 'journey') { journeys.push({ el }); return; }
     const cs = getComputedStyle(el);
     if (cs.display === 'none') return;
     if (isSrOnly(el)) return;
@@ -197,7 +327,7 @@
         if (isAbs(el) && isStretch(el) && !el.textContent.trim()) return;   // 背景装饰
       }
       if (!leaf) {
-        const fixedW = hasPx(el.style.width);
+        const fixedW = hasPx(el.style.width) && force !== 'canvas';
         const fixedH = hasPx(el.style.height);
         const short = el.textContent.trim().length < 60;
         if (!fixedW && isCanvas(el)) {
@@ -229,12 +359,15 @@
       // 手机上拆开：图通栏，说明排在图的后面（成对出现时说明在图前面）
       const paired = anno.notes.length === anno.media.length;
       rec.forced = Object.assign({ height: 'auto', display: 'grid', 'grid-template-columns': 'repeat(2, minmax(0, 1fr))', gap: paired ? '14px' : '18px 16px', 'align-items': 'start' }, forced);
-      const pin = { position: 'static', left: 'auto', right: 'auto', top: 'auto', bottom: 'auto' };
+      const pin = { position: 'static', left: 'auto', right: 'auto', top: 'auto', bottom: 'auto', transform: 'none' };
       for (const c of el.children) {
         if (c.tagName === 'STYLE' || isSrOnly(c)) continue;
         const top = Math.round(c.offsetTop);
         if (anno.media.includes(c)) walk(c, depth + 1, Object.assign({ order: String(top * 2 + 1), 'grid-column': '1 / -1', 'margin-bottom': paired ? '22px' : '6px' }, pin));
-        else if (anno.notes.includes(c)) walk(c, depth + 1, Object.assign({ order: String(paired ? top * 2 : 100000 + top), 'grid-column': paired ? '1 / -1' : 'auto', width: 'auto', 'text-align': 'left' }, pin));
+        else if (anno.notes.includes(c)) {
+          walk(c, depth + 1, Object.assign({ order: String(paired ? top * 2 : 100000 + top), 'grid-column': paired ? '1 / -1' : 'auto', width: 'auto', 'text-align': 'left' }, pin));
+          for (const r of flows) if (r.el !== c && r.el.style && r.el.style.textAlign && c.contains(r.el)) r.forced = Object.assign(r.forced || {}, { 'text-align': 'left' });
+        }
         else if (anno.decor.includes(c)) flows.push({ el: c, hide: true });
         else walk(c, depth + 1, { 'grid-column': '1 / -1' });
       }
@@ -250,6 +383,7 @@
     return {
       pColCenter: !!pcs && pcs.display.includes('flex') && pcs.flexDirection.startsWith('column') && !/stretch|normal/.test(pcs.alignItems),
       pPad: pcs ? num(pcs.paddingLeft) : 0,
+      pfs: pcs ? num(pcs.fontSize) : 0,
       display: cs.display, dir: cs.flexDirection, wrap: cs.flexWrap,
       pt: num(cs.paddingTop), pr: num(cs.paddingRight), pb: num(cs.paddingBottom), pl: num(cs.paddingLeft),
       mt: num(cs.marginTop), mb: num(cs.marginBottom),
@@ -258,7 +392,7 @@
       w: el.offsetWidth, h: el.offsetHeight,
       text: el.textContent.trim().length,
       kids: [...el.children].filter(c => c.tagName !== 'STYLE' && !isSrOnly(c) && !(isAbs(c) && !c.textContent.trim()))
-        .map(c => ({ el: c, w: c.offsetWidth, h: c.offsetHeight, grow: num(getComputedStyle(c).flexGrow), text: c.textContent.trim().length, media: !!c.querySelector('img,video,svg,canvas') || MEDIA.has(c.tagName) })),
+        .map(c => ({ el: c, w: c.offsetWidth || c.getBoundingClientRect().width, h: c.offsetHeight || c.getBoundingClientRect().height, grow: num(getComputedStyle(c).flexGrow), text: c.textContent.trim().length, media: !!c.querySelector('img,video,svg,canvas') || MEDIA.has(c.tagName) })),
     };
   }
 
@@ -297,6 +431,7 @@
     }
     if (cs.pColCenter && !leaf) o['align-self'] = 'stretch';
     // 内外边距
+    const isCard = /\b(card|glass)\b/.test(typeof el.className === 'string' ? el.className : '');
     if (cs.pl > 24) o['padding-left'] = GUTTER + 'px';
     if (cs.pr > 24) o['padding-right'] = GUTTER + 'px';
     if (cs.pt > 40) o['padding-top'] = vspace(cs.pt) + 'px';
@@ -306,9 +441,9 @@
     if (hasPx(s.marginLeft) && (num(s.marginLeft) > 24 || num(s.marginLeft) < 0)) o['margin-left'] = '0';
     if (hasPx(s.marginRight) && (num(s.marginRight) > 24 || num(s.marginRight) < 0)) o['margin-right'] = '0';
     // 文字
-    if (s.fontSize) o['font-size'] = mobileFont(cs.fs);
+    if (s.fontSize || (leaf && cs.fs !== cs.pfs && cs.fs >= 12)) o['font-size'] = mobileFont(cs.fs);
     if (leaf && num(s.lineHeight) >= 1.6 && !/px/.test(s.lineHeight)) o['line-height'] = '1.55';
-    if (cs.pt > 20 && cs.pt <= 40 && cs.pl >= 20 && cs.pl <= 40) { o.padding = '16px'; }   // 卡片内边距
+    if (cs.pt > 20 && cs.pt <= 40 && cs.pl >= 20 && cs.pl <= 40 && !/\b(card|glass)\b/.test(el.className)) { o.padding = '16px'; }   // 卡片内边距
     if (leaf && hasPx(s.maxWidth) && cs.align === 'center' && !s.margin && !s.marginLeft) { o['margin-left'] = 'auto'; o['margin-right'] = 'auto'; }
     if (leaf) {
       if (cs.ws === 'nowrap' && cs.text > 28) o['white-space'] = 'normal';
@@ -322,11 +457,13 @@
       const short = kids.every(k => k.text <= 64);
       let cols = 1;
       if (!explicit && kids.length >= 4 && short) cols = 2;
-      if (!explicit && kids.length === 3 && kids.every(k => k.text <= 24 && !k.media)) cols = 3;
+      // 两三格的小块（数字、短词）保持并排，不拆成一长列
+      const nTracks = num((tpl.match(/repeat\((\d+)/) || [])[1]) || (tpl.match(/1fr/g) || []).length;
+      if (!explicit && (nTracks === 2 || nTracks === 3) && kids.length <= nTracks * 2 && kids.every(k => k.text <= 70 && k.w <= 420 && !figSet.has(k.el))) cols = nTracks;
       o['grid-template-columns'] = `repeat(${cols}, minmax(0, 1fr))`;
-      o.gap = cols > 1 ? '16px 12px' : '10px';
+      o.gap = cols > 1 ? '16px 12px' : '14px';
       // 项目信息条（Year / Company / Role…）：手机上排成「标签在左、内容在右」的紧凑列表
-      const meta = !explicit && kids.length >= 4 && kids.every(k => !k.media && k.text <= 40 && k.el.children.length === 2 && isTextLeaf(k.el.children[0]) && isTextLeaf(k.el.children[1]));
+      const meta = !explicit && kids.length >= 4 && kids.every(k => !k.media && k.text <= 40 && k.el.children.length === 2 && isTextLeaf(k.el.children[0]) && isTextLeaf(k.el.children[1]) && !isBox(k.el));
       if (meta) {
         o['grid-template-columns'] = '1fr'; o.gap = '0'; o['text-align'] = 'left';
         rec.meta = kids.map(k => k.el);
@@ -357,6 +494,16 @@
       }
     } else if (cs.display === 'flex' && cs.dir.startsWith('column') && cs.rowGap > 40) {
       o.gap = vspace(cs.rowGap) + 'px';
+    }
+    if (isCard) {
+      // 卡片：不要框和内边距；带图标的卡片，图标放左边，文字在右
+      for (const k of ['padding', 'padding-left', 'padding-right', 'padding-bottom']) delete o[k];
+      o.padding = '10px 0 0';
+      const ks = cs.kids;
+      if (ks.length >= 2 && !ks[0].text && ks[0].media && ks[0].w <= 72) {
+        o.display = 'grid'; o['grid-template-columns'] = '36px minmax(0, 1fr)'; o['column-gap'] = '12px'; o['text-align'] = 'left';
+        rec.icon = ks.map(k => k.el);
+      }
     }
     rec.over = Object.assign(o, rec.forced);
   }
@@ -394,10 +541,16 @@
     // 顺序调整放在最后，写在手机端实际参与排版的那个盒子上
     for (const rec of flows) {
       if (rec.meta) for (const row of rec.meta) {
+        touch(row); touch(row.children[0]); touch(row.children[1]);
         row.style.cssText += ';display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-top:1px solid rgba(128,128,128,.28);text-align:left';
         row.children[0].style.margin = '0';
         row.children[1].style.textAlign = 'right';
       }
+      if (rec.icon) rec.icon.forEach((k, i) => {
+        touch(k);
+        if (!i) k.style.cssText += ';grid-row:1 / span ' + (rec.icon.length - 1) + ';margin:2px 0 0;zoom:.8';
+        else { k.style.gridColumn = '2'; k.style.marginTop = i === 1 ? '0' : '2px'; k.style.marginBottom = '0'; }
+      });
       if (rec.orderFirst) setOrder(rec.orderFirst, '-1');
       if (rec.reorder) for (const [k, n] of rec.reorder) setOrder(k, String(n));
     }
@@ -420,6 +573,7 @@
       f.el.style.marginLeft = '0'; f.el.style.marginRight = '0';
       if (f.el.style.position === 'relative') { f.el.style.left = 'auto'; }
     }
+    for (const j of journeys) { if (!j.box) buildJourney(j); j.el.classList.add('cm-hide'); }
     for (const c of collages) {
       if (!c.wrap) buildCollage(c);
       c.d = c.el.getAttribute('style');
@@ -438,6 +592,9 @@
     fit();
   }
 
+  // 脚本额外改过样式的元素：记下原样，切回桌面时还原
+  const touched = new Map();
+  function touch(el) { if (!touched.has(el)) touched.set(el, el.getAttribute('style')); return el; }
   const ordered = new Map();
   function setOrder(el, v) {
     const f = figs.find(x => x.el === el);
@@ -447,6 +604,9 @@
   }
 
   function applyDesktop() {
+    // 先还原额外改过的元素，再还原重排记录（后者保存的是真正的桌面样式）
+    for (const [el, d] of touched) { if (d === null) el.removeAttribute('style'); else el.setAttribute('style', d); }
+    touched.clear();
     for (const b of boards) b.classList.remove('cm');
     document.documentElement.classList.remove('cm-on');
     for (const rec of flows) {
@@ -455,13 +615,14 @@
     }
     for (const f of figs) {
       if (f.d === null || f.d === undefined) f.el.removeAttribute('style'); else f.el.setAttribute('style', f.d);
-      if (f.wrap) { f.wrap.removeAttribute('data-zoomable'); f.wrap.style.paddingLeft = ''; f.wrap.style.paddingRight = ''; }
+      if (f.wrap) { f.wrap.removeAttribute('data-zoomable'); f.wrap.removeAttribute('data-scroll'); f.wrap.style.paddingLeft = ''; f.wrap.style.paddingRight = ''; f.wrap.style.marginLeft = ''; f.wrap.style.width = ''; }
     }
     for (const c of collages) {
       if (c.d === null || c.d === undefined) c.el.removeAttribute('style'); else c.el.setAttribute('style', c.d);
       for (const h of c.heads) h.classList.remove('cm-hide');
       c.shift.style.cssText = '';
     }
+    for (const j of journeys) j.el.classList.remove('cm-hide');
     for (const [el, v] of ordered) el.style.order = v;
     ordered.clear();
     mobile = false;
@@ -471,7 +632,7 @@
   function fit() {
     if (!mobile) return;
     fitCollages();
-    for (const f of figs) { f.el.style.zoom = '0.01'; f.wrap.style.paddingLeft = '0'; f.wrap.style.paddingRight = '0'; }   // 先收起，量出栏宽
+    for (const f of figs) { f.el.style.zoom = '0.01'; f.wrap.style.paddingLeft = '0'; f.wrap.style.paddingRight = '0'; f.wrap.style.marginLeft = ''; f.wrap.style.width = ''; }   // 先收起，量出栏宽
     const vw = document.documentElement.clientWidth;
     const avail = figs.map(f => {
       const r = f.wrap.getBoundingClientRect();
@@ -483,6 +644,19 @@
       return right - left;
     });
     figs.forEach((f, i) => {
+      if (f.scroll) {
+        // 流程图：保持能读的比例，横向滑动
+        const z = Math.min(1, Math.max((vw - GUTTER * 2) / f.w, Math.min(0.8, 380 / f.h)));
+        f.el.style.zoom = z.toFixed(4);
+        f.wrap.setAttribute('data-scroll', '');
+        f.wrap.style.paddingLeft = '0'; f.wrap.style.paddingRight = '0';
+        const r = f.wrap.getBoundingClientRect();
+        // 顶到屏幕两边滑动，内容起点仍对齐页边距
+        f.wrap.style.marginLeft = -r.left + 'px'; f.wrap.style.width = vw + 'px';
+        f.el.style.marginLeft = Math.round(GUTTER / z) + 'px'; f.el.style.marginRight = Math.round(GUTTER / z) + 'px';
+        if (!f.hint) { f.hint = document.createElement('span'); f.hint.className = 'cm-hint'; f.hint.textContent = 'Swipe to see more'; f.hint.style.marginLeft = '0'; f.wrap.parentNode.insertBefore(f.hint, f.wrap.nextSibling); }
+        return;
+      }
       const z = Math.min(1, (avail[i] || 1) / f.w);
       f.el.style.zoom = z === 1 ? '' : z.toFixed(4);
       // 缩得很小、里面又有字的图，可以点开看大图
