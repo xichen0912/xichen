@@ -26,6 +26,7 @@ img { display: block; max-width: 100%; }
 .side { position: sticky; top: var(--pad); align-self: start; display: flex; flex-direction: column; gap: 14px; }
 .side__name { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 10px; }
 .side__intro { color: var(--fg-soft); max-width: 26em; }
+.side__intro .nb { white-space: nowrap; }   /* 断行落在词组之间，不留孤词 */
 /* 实习公司标：单独一行，比正文里的字更显眼 */
 .side__prev { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-size: 14px; line-height: 1; color: var(--fg-muted); }
 .side__prev img { height: 13px; width: auto; filter: invert(1); }
@@ -76,7 +77,7 @@ img { display: block; max-width: 100%; }
   .side { position: static; gap: 10px; padding: 28px 0 32px; }
   .side__name, .side__nav { display: none; }
   .side__intro { max-width: none; }
-  .side__intro:first-of-type { font-size: 22px; line-height: 1.27; font-weight: 600; letter-spacing: -.015em; color: var(--fg); text-wrap: balance; }
+  .side__intro:first-of-type { font-size: 22px; line-height: 1.27; font-weight: 600; letter-spacing: -.015em; color: var(--fg); }
   .side__intro + .side__intro, .side__prev + .side__intro { font-size: 16px; color: var(--fg-muted); margin-top: 0; }
   .side__prev { margin-top: 14px; font-size: 13px; }
   .side__prev img { height: 11px; }
