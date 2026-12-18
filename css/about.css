@@ -103,3 +103,34 @@
   --fg: #191919; --fg-soft: #4D4D4D; --fg-muted: #6F6F6F;
   --line: #E9E9E9; --accent-soft: #A34E00;
 }
+
+/* ==========================================================================
+   手机端（≤600px）：用网站的手机字号和间距（见 DESIGN.md），不沿用桌面的大留白
+   ========================================================================== */
+@media (max-width: 600px) {
+  .hello { min-height: 0; padding: 44px 20px 36px; text-align: left; align-items: flex-start; }
+  .hello h1 { font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+  .rows { --gutter: 20px; padding-bottom: 8px; }
+  .row { row-gap: 14px; padding-block: 28px; }
+  .row__title { font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
+  .intro p { font-size: 16px; line-height: 1.5; color: var(--fg-soft); }
+  .tags { margin-top: 12px; font-size: 12px; letter-spacing: 0; text-transform: none; }
+  .tags li + li::before { margin: 0 10px; }
+  .cv-link { margin-top: 16px; font-size: 14px; }
+  .row__items { row-gap: 22px; }
+  .item { row-gap: 8px; }
+  .item__head h3 { font-size: 16px; font-weight: 600; }
+  .item__org { margin-top: 2px; font-size: 13px; }
+  .item__date { margin-top: 2px; font-size: 12px; letter-spacing: 0; text-transform: none; }
+  .item__body { font-size: 16px; line-height: 1.5; }
+  .item__body ul { gap: 6px; }
+  .skills { margin-top: 0; gap: 18px 16px; }
+  .skills h4 { margin-bottom: 4px; font-size: 12px; letter-spacing: 0; text-transform: none; }
+  .skills li { font-size: 14px; line-height: 1.7; }
+  .contact { gap: 12px; }
+  .contact dt { font-size: 12px; letter-spacing: 0; text-transform: none; }
+  .contact dd { margin-top: 2px; font-size: 15px; }
+  .getintouch { padding-block: 28px 44px; text-align: left; }
+  .getintouch small { font-size: 13px; }
+  .getintouch strong { margin-top: 6px; font-size: 26px; letter-spacing: -.02em; }
+}

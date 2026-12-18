@@ -606,3 +606,20 @@ body.toc-off .toc { opacity: 0; pointer-events: none; }
   .hero__bg { display: none; }
   .block, .sub { break-inside: avoid; }
 }
+
+/* ---------- 手机端顶栏（≤600px）：和首页一致，链接直接排在右侧，不再收进 Menu ---------- */
+@media (max-width: 600px) {
+  :root { --topnav-height: 48px; }
+  .topnav__bar { padding-inline: 20px; }
+  .topnav__brand { font-size: 16px; letter-spacing: -.01em; }
+  .topnav.is-enhanced .topnav__more { display: none; }
+  .topnav .topnav__links,
+  .topnav.is-enhanced .topnav__links {
+    display: flex; position: static; flex-direction: row; flex-wrap: nowrap; align-items: center;
+    min-width: 0; padding: 0; border: 0; background: none; gap: 0; margin-right: -10px;
+  }
+  .topnav .topnav__nav,
+  .topnav.is-enhanced .topnav__nav { flex-direction: row; align-items: center; gap: 0; }
+  .topnav__nav a { padding: 12px 10px; font-size: 14px; }
+  .topnav__cta, .topnav__sep { display: none; }
+}

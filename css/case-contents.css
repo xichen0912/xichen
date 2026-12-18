@@ -57,3 +57,94 @@
   .case-summary p { margin: 16px 0 0; }
   .case-summary__note { font-size: 14px; color: #666; }
 }
+
+/* ==========================================================================
+   手机端（≤768px）：画板不再整体缩小，由 js/case-mobile.js 重排成单栏。
+   规范见 DESIGN.md「手机端」一节。
+   ========================================================================== */
+html.cm-measuring .boards > .board { zoom: 1 !important; }
+@media (max-width: 768px) {
+  /* cm-on 由 case-mobile.js 加上；脚本没跑起来时保留原来的整体缩放 + 文字摘要 */
+  .boards > .board { scroll-margin-top: 44px; }
+  html.cm-on .boards > .board { zoom: 1; }
+  .boards { overflow: hidden; }
+  html.cm-on .case-summary { display: none; }
+
+  /* 章节条：吸顶，横向滑动，当前章节高亮 */
+  .case-side {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center;
+    height: 44px; padding: 0;
+    background: #fff;
+    border-bottom: 1px solid #E9E9E9;
+    font: 400 13px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    color: #6F6F6F;
+  }
+  .case-side a { color: inherit; text-decoration: none; }
+  .case-side__crumb { flex: none; margin: 0; padding: 0 12px 0 20px; height: 100%; display: flex; align-items: center; border-right: 1px solid #E9E9E9; }
+  .case-side__crumb a { color: #191919; font-weight: 500; display: flex; align-items: center; height: 100%; }
+  .case-side__crumb span, .case-side__crumb strong { display: none; }
+  .case-side__nav {
+    flex: 1; min-width: 0; height: 100%;
+    display: flex; align-items: center; gap: 4px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    padding: 0 20px 0 8px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .case-side__nav::-webkit-scrollbar { display: none; }
+  .case-side__nav a { flex: none; padding: 9px 10px; border-radius: 999px; white-space: nowrap; }
+  .case-side__nav a[aria-current] { color: #191919; font-weight: 500; background: #F2F2F2; }
+  .case-side__next { display: none; }
+
+  /* 页尾：下一个项目是主操作 */
+  .case-foot {
+    flex-direction: column-reverse !important; align-items: stretch !important; gap: 12px;
+    padding: 28px 20px 20px !important;
+    border-top: 1px solid #E9E9E9;
+  }
+  .case-foot a { display: flex; justify-content: space-between; align-items: center; min-height: 50px; padding: 0 18px; border-radius: 12px; font-size: 15px !important; }
+  .case-foot a:last-child { background: #191919; color: #fff !important; font-weight: 500; }
+  .case-foot a:first-child { color: #4D4D4D !important; justify-content: center; min-height: 44px; }
+}
+
+@media (max-width: 768px) {
+  /* 手机上只留一条栏：章节条（左边是返回首页）。站点链接放到页尾 */
+  .topnav { display: none; }
+}
+
+.case-site { display: none; }
+@media (max-width: 768px) {
+  .case-site { display: flex; gap: 20px; padding: 4px 20px 36px; font: 400 14px/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif; background: #fff; }
+  .case-site a { padding: 10px 0; color: #6F6F6F; text-decoration: none; }
+  .case-site a:first-child { color: #191919; font-weight: 600; margin-right: auto; }
+}
+
+/* ---------- 手机端章节导航：当前章节 + 展开的完整目录（不用横向滑动）---------- */
+.case-jump, .case-sheet { display: none; }
+@media (max-width: 768px) {
+  .case-side__nav { display: none; }
+  .case-jump {
+    flex: 1; min-width: 0; height: 100%;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 16px 0 12px; border: 0; background: none;
+    font: inherit; color: #191919; text-align: left;
+  }
+  .case-jump__n { font-size: 12px; font-weight: 600; color: #A34E00; font-variant-numeric: tabular-nums; }
+  .case-jump__t { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .case-jump__c { font-size: 12px; color: #6F6F6F; font-variant-numeric: tabular-nums; }
+  .case-jump svg { flex: none; color: #6F6F6F; transition: transform .2s; }
+  .case-side.is-open .case-jump svg { transform: rotate(180deg); }
+  .case-sheet:not([hidden]) {
+    display: block; position: absolute; left: 0; right: 0; top: 100%;
+    background: #fff; border-bottom: 1px solid #E9E9E9; box-shadow: 0 16px 32px rgba(0, 0, 0, .12);
+    max-height: calc(100svh - 44px); overflow-y: auto;
+  }
+  .case-sheet ol { list-style: none; margin: 0; padding: 0; }
+  .case-sheet ol { padding: 6px 0 10px; }
+  .case-sheet a { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 20px; font-size: 16px; color: #191919; }
+  .case-sheet a span { font-size: 12px; font-weight: 600; color: #6F6F6F; font-variant-numeric: tabular-nums; }
+  .case-sheet a[aria-current] { font-weight: 600; background: #F5F5F5; }
+  .case-sheet a[aria-current] span { color: #A34E00; }
+
+}
