@@ -817,9 +817,23 @@
     const firstRoot = boards[0] && boards[0].shadowRoot && boards[0].shadowRoot.querySelector('.host-body > div');
     const kidsTop = firstRoot ? [...firstRoot.children].filter(c => c.tagName !== 'STYLE') : [];
     // 封面 = 开头到第一张大图为止
-    const cover = kidsTop.slice(0, 3).find(c => c.querySelector('img,video') || /^(IMG|VIDEO|FIGURE)$/.test(c.tagName)) || kidsTop[0];
+    const hasMedia = c => c && (c.querySelector('img,video') || /^(IMG|VIDEO|FIGURE)$/.test(c.tagName));
+    let cover = kidsTop[0];
     // 等手机端样式注入之后再插入（见 prepare），桌面端永远不会出现这份目录
-    if (cover) { toc.dataset.m = 'keep'; placeToc = () => { if (!toc.isConnected) firstRoot.insertBefore(toc, cover.nextSibling); }; }
+    if (cover) {
+      toc.dataset.m = 'keep';
+      placeToc = () => {
+        if (toc.isConnected) return;
+        // 第一块只是标题、下一块才是封面大图时，封面算到大图为止（此时还是 1440 的布局）
+        if (kidsTop[0].offsetHeight < 420 && hasMedia(kidsTop[1])) cover = kidsTop[1];
+        // 封面和正文写在同一个 section 里时：目录放在第一个分节胶囊所在的块之前
+        const pill = cover.querySelector('[class*="pill"]');
+        let block = pill;
+        while (block && block.parentElement !== cover) block = block.parentElement;
+        if (block && block.previousElementSibling) cover.insertBefore(toc, block);
+        else firstRoot.insertBefore(toc, cover.nextSibling);
+      };
+    }
     const setOpen = open => { sheet.hidden = !open; btn.setAttribute('aria-expanded', String(open)); sideBar.classList.toggle('is-open', open); };
     btn.addEventListener('click', () => setOpen(sheet.hidden));
     // 点目录：滚到那一节的顶部（停在吸顶栏下面）；上面的图片晚加载把位置顶下去时再校正一次
