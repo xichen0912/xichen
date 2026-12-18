@@ -41,7 +41,7 @@ img { display: block; max-width: 100%; }
 .proj__name { font-size: 17px; font-weight: 600; line-height: 1.3; transition: color .2s; }
 .proj:hover .proj__name { color: var(--accent-text); }
 .proj__meta { flex: none; font-size: 14px; color: var(--fg-muted); white-space: nowrap; }
-.proj__desc { font-size: 15px; line-height: 1.45; color: var(--fg-soft); margin-top: -4px; }
+.proj__desc { font-size: 16px; line-height: 1.45; color: var(--fg-soft); margin-top: -4px; }
 
 .mbar, .mfoot, .work__label { display: none; }
 
@@ -52,7 +52,7 @@ img { display: block; max-width: 100%; }
    ========================================================================== */
 @media (max-width: 860px) {
   :root { --pad: 20px; }
-  body { font-size: 15px; line-height: 1.5; }
+  body { font-size: 16px; line-height: 1.5; }
   .home { grid-template-columns: 1fr; gap: 0; padding: 0 var(--pad); }
 
   /* 顶栏：吸顶 */
@@ -73,7 +73,7 @@ img { display: block; max-width: 100%; }
   .side__name, .side__nav { display: none; }
   .side__intro { max-width: none; }
   .side__intro:first-of-type { font-size: 22px; line-height: 1.27; font-weight: 600; letter-spacing: -.015em; color: var(--fg); text-wrap: balance; }
-  .side__intro + .side__intro { font-size: 15px; color: var(--fg-muted); }
+  .side__intro + .side__intro { font-size: 16px; color: var(--fg-muted); }
 
   /* 作品 */
   .work { grid-template-columns: 1fr; gap: 0; }
@@ -88,7 +88,7 @@ img { display: block; max-width: 100%; }
     content: ""; position: absolute; right: 0; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%;
     background: #F2F2F2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191919' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 14px no-repeat;
   }
-  .proj__desc { font-size: 15px; line-height: 1.45; color: var(--fg-soft); margin-top: 6px; max-width: 34em; }
+  .proj__desc { font-size: 16px; line-height: 1.45; color: var(--fg-soft); margin-top: 6px; max-width: 34em; }
   .proj:active .proj__visual { opacity: .9; }
 
   /* 页尾 */

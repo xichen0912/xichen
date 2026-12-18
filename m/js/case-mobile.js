@@ -87,7 +87,21 @@
     :host(.cm) .jm-row ol { margin: 0; padding: 0; list-style: none; }
     :host(.cm) .jm-row.opp { margin-top: 10px; padding: 8px 10px; background: #FFF1E3; border-radius: 8px; color: #1a1a1a; grid-template-columns: 66px minmax(0, 1fr); }
     :host(.cm) .jm-row.opp > span { color: #A34E00; }
-    :host(.cm) [class*="pill"] { font-size: 12px; padding: 4px 12px; }
+    /* 封面之后的目录：一眼看到这一页有哪几节 */
+    .case-toc { display: none; }
+    :host(.cm) .case-toc { display: block; padding: 16px 20px 6px; text-align: left; font-size: 15px; line-height: 1.3; }
+    :host(.cm) .case-toc p { margin: 0 0 4px; font-size: 12px; opacity: .6; }
+    :host(.cm) .case-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+    :host(.cm) .case-toc a { display: flex; align-items: baseline; gap: 10px; min-height: 40px; box-sizing: border-box; padding: 10px 0; color: inherit; text-decoration: none; border-bottom: 1px solid rgba(128,128,128,.25); }
+    :host(.cm) .case-toc a span { font-size: 12px; font-weight: 600; opacity: .55; font-variant-numeric: tabular-nums; }
+
+    /* 分节：胶囊靠左，右边一条线；紧跟着的第一句话是这一节的结论，用大一号的深色字 */
+    :host(.cm) [class*="pill"] { font-size: 12px; font-weight: 600; padding: 4px 12px; }
+    :host(.cm) .cm-sec > span:first-child, :host(.cm) .cm-sec > span:last-child, :host(.cm) .cm-sec > span:nth-child(2) { display: none; }
+    :host(.cm) .cm-sec { gap: 10px; }
+    :host(.cm) .cm-lead { display: block; margin-bottom: 6px; font-size: 18px; line-height: 1.34; font-weight: 600; letter-spacing: -.01em; color: var(--cm-strong, #191919); }
+    :host(.cm) .cm-lead-all { font-size: 18px !important; line-height: 1.34 !important; font-weight: 600; letter-spacing: -.01em; color: var(--cm-strong, #191919) !important; }
+    :host(.cm) .cm-haslead { text-align: left !important; }
     :host(.cm) .cm-fig > * { flex: none; }
     :host(.cm) .cm-fig[data-zoomable] { cursor: zoom-in; }
     :host(.cm) .cm-fig[data-zoomable]::after {
@@ -404,7 +418,7 @@
     if (fs >= 24) return '19px';
     if (fs >= 20) return '17px';
     if (fs >= 17) return '16px';
-    if (fs >= 15) return '15px';
+    if (fs >= 15) return '16px';
     if (fs >= 13) return '13px';
     return '12px';
   }
@@ -442,7 +456,7 @@
     if (hasPx(s.marginRight) && (num(s.marginRight) > 24 || num(s.marginRight) < 0)) o['margin-right'] = '0';
     // 文字
     if (s.fontSize || (leaf && cs.fs !== cs.pfs && cs.fs >= 12)) o['font-size'] = mobileFont(cs.fs);
-    if (leaf && num(s.lineHeight) >= 1.6 && !/px/.test(s.lineHeight)) o['line-height'] = '1.55';
+    if (leaf && num(s.lineHeight) >= 1.55 && !/px/.test(s.lineHeight)) o['line-height'] = '1.5';
     if (cs.pt > 20 && cs.pt <= 40 && cs.pl >= 20 && cs.pl <= 40 && !/\b(card|glass)\b/.test(el.className)) { o.padding = '16px'; }   // 卡片内边距
     if (leaf && hasPx(s.maxWidth) && cs.align === 'center' && !s.margin && !s.marginLeft) { o['margin-left'] = 'auto'; o['margin-right'] = 'auto'; }
     if (leaf) {
@@ -511,15 +525,63 @@
 
   const figSet = new Set();
 
+  // 每个分节胶囊后面的第一段：第一句标成结论句（只加一个 span / class，桌面端没有对应样式，不受影响）
+  function markLeads(root) {
+    const rows = [...root.querySelectorAll('[class*="pill"]')].map(p => p.parentElement).filter(r => r && r.querySelector('[class^="ln"]'));
+    for (const row of rows) {
+      if (row.children.length === 5) row.classList.add('cm-sec');
+      let node = row, target = null, steps = 0;
+      while (node && steps < 4 && !target) {
+        let sib = node.nextElementSibling;
+        while (sib && steps < 4 && !target) {
+          steps++;
+          const cands = isTextLeaf(sib) ? [sib] : [...sib.querySelectorAll('p,h1,h2,h3,div')].filter(isTextLeaf).slice(0, 1);
+          const c = cands[0];
+          if (c && c.textContent.trim().split(/\s+/).length >= 5 && !c.closest('.m-alt')) target = c;
+          else if (sib.querySelector('img,video,svg') || sib.offsetHeight > 240) { steps = 9; }
+          sib = sib.nextElementSibling;
+        }
+        node = node.parentElement && node.parentElement.tagName !== 'SECTION' ? node.parentElement : null;
+      }
+      if (!target) continue;
+      const fs = num(getComputedStyle(target).fontSize);
+      if (/^H[1-6]$/.test(target.tagName) || fs >= 19) continue;        // 已经有标题句了
+      const c = getComputedStyle(target).color.match(/\d+/g) || [0, 0, 0];
+      const light = (+c[0] + +c[1] + +c[2]) / 3 > 140;                  // 深色底上的浅色字
+      const strong = light ? '#FFFFFF' : '#191919';
+      const first = target.firstChild;
+      const m = first && first.nodeType === 3 ? first.textContent.match(/^(\s*.+?[.?!。])(\s+)(?=\S)/) : null;
+      target.classList.add('cm-haslead');
+      if (m && (target.textContent.length - m[1].length) > 20 && m[1].split(/\s+/).length >= 4) {
+        const span = document.createElement('span');
+        span.className = 'cm-lead';
+        span.style.setProperty('--cm-strong', strong);
+        span.textContent = m[1].trim();
+        first.textContent = ' ' + first.textContent.slice(m[0].length);   // 留一个空格：桌面端这句话仍接在同一段里
+        target.insertBefore(span, first);
+      } else {
+        target.classList.add('cm-lead-all');
+        target.style.setProperty('--cm-strong', strong);
+      }
+    }
+  }
+
   function prepare() {
     document.documentElement.classList.add('cm-measuring');
     for (const b of boards) {
       const root = b.shadowRoot;
       if (!root) continue;
-      const st = document.createElement('style');
-      st.textContent = SHADOW_CSS;
-      root.appendChild(st);
+      const st0 = document.createElement('style');
+      st0.textContent = SHADOW_CSS;
+      root.appendChild(st0);
+    }
+    if (placeToc) placeToc();
+    for (const b of boards) {
+      const root = b.shadowRoot;
+      if (!root) continue;
+      const st = document.createElement('span'); st.hidden = true;
       const body = root.querySelector('.host-body') || root.firstElementChild;
+      markLeads(root);
       const before = flows.length;
       walk(body, 0);
       for (let i = before; i < flows.length; i++) flows[i].board = b;
@@ -723,14 +785,88 @@
   }
   addEventListener('keydown', e => { if (e.key === 'Escape') closeViewer(); });
 
-  // 章节条：当前章节滑到可见位置
+  // ---------- 章节导航（手机端）----------
+  // 不用横向滑动的章节条：栏里只显示「当前是第几节 + 名字」，点一下展开全部章节；封面之后还有一份完整目录
+  let placeToc = null;
+  const sideBar = document.querySelector('.case-side');
   const sideNav = document.querySelector('.case-side__nav');
-  if (sideNav) {
-    new MutationObserver(() => {
-      if (!mobile) return;
-      const cur = sideNav.querySelector('[aria-current]');
-      if (cur) sideNav.scrollTo({ left: Math.max(0, cur.offsetLeft - sideNav.offsetLeft - 24), behavior: 'smooth' });
-    }).observe(sideNav, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+  if (sideBar && sideNav) {
+    const links = [...sideNav.querySelectorAll('a')];
+    const pad = n => String(n).padStart(2, '0');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'case-jump'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'case-sheet');
+    btn.innerHTML = '<span class="case-jump__n"></span><span class="case-jump__t"></span><span class="case-jump__c"></span><svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+    const sheet = document.createElement('nav');
+    sheet.id = 'case-sheet'; sheet.className = 'case-sheet'; sheet.hidden = true; sheet.setAttribute('aria-label', 'Sections');
+    const toc = document.createElement('nav');
+    toc.className = 'case-toc'; toc.setAttribute('aria-label', 'Contents');
+    toc.innerHTML = '<p>Contents</p>';
+    const list = document.createElement('ol'), tlist = document.createElement('ol');
+    links.forEach((l, i) => {
+      for (const ol of [list, tlist]) {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = l.getAttribute('href');
+        a.innerHTML = '<span>' + pad(i + 1) + '</span>';
+        a.appendChild(document.createTextNode(l.textContent.trim()));
+        li.appendChild(a); ol.appendChild(li);
+      }
+    });
+    sheet.appendChild(list); toc.appendChild(tlist);
+    sideBar.appendChild(btn); sideBar.appendChild(sheet);
+    // 目录放在第一块画板里、封面的正下方
+    const firstRoot = boards[0] && boards[0].shadowRoot && boards[0].shadowRoot.querySelector('.host-body > div');
+    const kidsTop = firstRoot ? [...firstRoot.children].filter(c => c.tagName !== 'STYLE') : [];
+    // 封面 = 开头到第一张大图为止
+    const hasMedia = c => c && (c.querySelector('img,video') || /^(IMG|VIDEO|FIGURE)$/.test(c.tagName));
+    let cover = kidsTop[0];
+    // 等手机端样式注入之后再插入（见 prepare），桌面端永远不会出现这份目录
+    if (cover) {
+      toc.dataset.m = 'keep';
+      placeToc = () => {
+        if (toc.isConnected) return;
+        // 第一块只是标题、下一块才是封面大图时，封面算到大图为止（此时还是 1440 的布局）
+        if (kidsTop[0].offsetHeight < 420 && hasMedia(kidsTop[1])) cover = kidsTop[1];
+        // 封面和正文写在同一个 section 里时：目录放在第一个分节胶囊所在的块之前
+        const pill = cover.querySelector('[class*="pill"]');
+        let block = pill;
+        while (block && block.parentElement !== cover) block = block.parentElement;
+        if (block && block.previousElementSibling) cover.insertBefore(toc, block);
+        else firstRoot.insertBefore(toc, cover.nextSibling);
+      };
+    }
+    const setOpen = open => { sheet.hidden = !open; btn.setAttribute('aria-expanded', String(open)); sideBar.classList.toggle('is-open', open); };
+    btn.addEventListener('click', () => setOpen(sheet.hidden));
+    // 点目录：滚到那一节的顶部（停在吸顶栏下面）；上面的图片晚加载把位置顶下去时再校正一次
+    const go = id => {
+      const t = document.getElementById(id);
+      if (!t) return;
+      const top = () => Math.round(t.getBoundingClientRect().top + scrollY - sideBar.offsetHeight + 1);
+      let last = top();
+      scrollTo(0, last);
+      for (const ms of [250, 700, 1400]) setTimeout(() => {
+        if (Math.abs(scrollY - last) > 6) return;      // 读者自己滚动了，不打扰
+        last = top(); scrollTo(0, last);
+      }, ms);
+      history.replaceState(null, '', '#' + id);
+    };
+    const onJump = e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || !mobile) return;
+      e.preventDefault(); setOpen(false); go(a.getAttribute('href').slice(1));
+    };
+    sheet.addEventListener('click', onJump);
+    toc.addEventListener('click', onJump);
+    document.addEventListener('click', e => { if (!sheet.hidden && !sideBar.contains(e.target)) setOpen(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+    const paint = () => {
+      const i = Math.max(0, links.findIndex(l => l.hasAttribute('aria-current')));
+      btn.querySelector('.case-jump__n').textContent = pad(i + 1);
+      btn.querySelector('.case-jump__t').textContent = links[i] ? links[i].textContent.trim() : '';
+      btn.querySelector('.case-jump__c').textContent = (i + 1) + ' / ' + links.length;
+      [...list.children].forEach((li, k) => { if (k === i) li.firstChild.setAttribute('aria-current', 'location'); else li.firstChild.removeAttribute('aria-current'); });
+    };
+    new MutationObserver(paint).observe(sideNav, { attributes: true, subtree: true, attributeFilter: ['aria-current'] });
+    paint();
   }
 
   function sync() {
