@@ -32,7 +32,7 @@
     :host(.cm) .tg { font-size: 12px; padding: 4px 10px; margin: 0 4px 6px 0; }
     :host(.cm) .pd { margin-top: 14px; padding-top: 12px; gap: 6px 14px; }
 
-    :host(.cm) .m-alt.msite { margin-top: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    :host(.cm) .m-alt.msite { margin-top: 4px; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
     :host(.cm) .msite b { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #FFE4D1; color: #9C4E26; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
     :host(.cm) .msite span { display: block; font-size: 14px; line-height: 1.7; color: #555; }
     :host(.cm) .tl3 { border-top: 0 !important; border-left: 2px dashed #F2B48C; gap: 14px !important; margin-top: 14px !important; margin-left: 6px; }
@@ -46,7 +46,8 @@
 
     /* 流程图的手机版（HTML 里手写的 .m-alt，桌面端不显示） */
     .m-alt { display: none; }
-    :host(.cm) .m-alt { display: block; margin-top: 20px; text-align: left; color: #191919; }
+    /* .m-alt 在 HTML 里自带 display:none（桌面端不靠脚本也不会露出来），手机端用 !important 打开 */
+    :host(.cm) .m-alt { display: block !important; margin-top: 20px; text-align: left; color: #191919; }
     :host(.cm) .mf-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
     :host(.cm) .mf-box { border: 1px solid #D6D6D6; border-radius: 10px; padding: 10px 12px; background: #fff; }
     :host(.cm) .mf-box.mf-new { border: 1.5px solid #1D1D1F; }
