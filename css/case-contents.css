@@ -97,15 +97,15 @@ html.cm-measuring .boards > .board { zoom: 1 !important; }
   .case-side__nav a[aria-current] { color: #191919; font-weight: 500; background: #F2F2F2; }
   .case-side__next { display: none; }
 
-  /* 页尾：下一个项目是主操作 */
+  /* 页尾：一行两个去向。左边回作品列表，右边下一个项目（主操作） */
   .case-foot {
-    flex-direction: column-reverse !important; align-items: stretch !important; gap: 12px;
-    padding: 28px 20px 20px !important;
+    flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 12px;
+    padding: 24px 20px 20px !important;
     border-top: 1px solid #E9E9E9;
   }
-  .case-foot a { display: flex; justify-content: space-between; align-items: center; min-height: 50px; padding: 0 18px; border-radius: 12px; font-size: 15px !important; }
-  .case-foot a:last-child { background: #191919; color: #fff !important; font-weight: 500; }
-  .case-foot a:first-child { color: #4D4D4D !important; justify-content: center; min-height: 44px; }
+  .case-foot a { display: inline-flex; align-items: center; min-height: 48px; font-size: 15px !important; white-space: nowrap; }
+  .case-foot a:first-child { color: #4D4D4D !important; padding: 0 4px 0 0; }
+  .case-foot a:last-child { background: #191919; color: #fff !important; font-weight: 500; padding: 0 20px; border-radius: 12px; }
 }
 
 @media (max-width: 768px) {
