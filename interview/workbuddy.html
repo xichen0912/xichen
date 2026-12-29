@@ -28,7 +28,7 @@
   <a href="index.html">← Back to Work</a>
 </form>
 <script>
-const SALT="C9O3KoBGQ4U0xpuC/f2sNg==", IV="1trv4xZgpQySXNbo", ITER=600000;
+const SALT="/B7BT7tOIkB6gtcOJBjlGw==", IV="PSUDHP6L+Mp31JTq", ITER=2000000;
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open_(pw){
   const res=await fetch("workbuddy.enc"); if(!res.ok) throw new Error("load");
