@@ -28,10 +28,10 @@
   <a href="index.html">← Back to Work</a>
 </form>
 <script>
-const SALT="WH++82ARj9QqeDkoi8puDg==", IV="AqhAklBEYPn5tqET", ITER=2000000;
+const SALT="m/rXLmVWgXV7DtNvXMzDDg==", IV="on5dZ95kjIjgsj2C", ITER=2000000;
 const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open_(pw){
-  const res=await fetch("ima-e0dc2da67a.enc",{cache:"no-store"}); if(!res.ok) throw new Error("load");
+  const res=await fetch("ima-13b1d3a1c1.enc",{cache:"no-store"}); if(!res.ok) throw new Error("load");
   const data=new Uint8Array(await res.arrayBuffer());
   const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
   const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
