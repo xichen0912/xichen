@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>WorkBuddy · Bella Chen</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#191919;font:400 16px/1.5 "Helvetica Neue",Arial,"PingFang SC",sans-serif}
+  form{width:min(360px,calc(100vw - 48px))}
+  h1{margin:0 0 6px;font-size:22px;font-weight:600}
+  p{margin:0 0 20px;color:#666;font-size:14px}
+  input{width:100%;box-sizing:border-box;height:44px;padding:0 14px;border:1px solid #D0D0D0;border-radius:10px;font:inherit}
+  input:focus{outline:2px solid #F5820D;outline-offset:1px;border-color:transparent}
+  button{width:100%;height:44px;margin-top:12px;border:0;border-radius:10px;background:#191919;color:#fff;font:inherit;font-weight:500;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  #msg{min-height:20px;margin:10px 0 0;color:#B42318;font-size:14px}
+  a{color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>WorkBuddy case study</h1>
+  <p>This version is shared for interviews. Enter the password to view it.</p>
+  <input id="pw" type="password" autocomplete="off" aria-label="Password" placeholder="Password" autofocus>
+  <button id="go" type="submit">View case study</button>
+  <div id="msg" role="alert"></div>
+  <a href="index.html">← Back to Work</a>
+</form>
+<script>
+const SALT="C9O3KoBGQ4U0xpuC/f2sNg==", IV="1trv4xZgpQySXNbo", ITER=600000;
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(pw){
+  const res=await fetch("workbuddy.enc"); if(!res.ok) throw new Error("load");
+  const data=new Uint8Array(await res.arrayBuffer());
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:bytes(SALT),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes(IV)},key,data);
+  return new TextDecoder().decode(plain);
+}
+async function tryOpen(pw,quiet){
+  const go=document.getElementById("go"), msg=document.getElementById("msg");
+  go.disabled=true; msg.textContent="";
+  try{
+    const html=await open_(pw);
+    try{sessionStorage.setItem("wb-iv",pw)}catch(e){}
+    document.open(); document.write(html); document.close();
+  }catch(e){
+    go.disabled=false;
+    if(!quiet) msg.textContent=e.message==="load"?"Could not load the page. Check your connection and try again.":"That password did not work.";
+  }
+}
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();tryOpen(document.getElementById("pw").value)});
+try{const s=sessionStorage.getItem("wb-iv"); if(s) tryOpen(s,true)}catch(e){}
+</script>
+</body>
+</html>
