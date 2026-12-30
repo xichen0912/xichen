@@ -5,7 +5,7 @@
 :root {
   color-scheme: light;
   --bg: #FFFFFF; --fg: #191919; --fg-soft: #4D4D4D; --fg-muted: #6F6F6F;
-  --line: #E9E9E9; --accent: #F5820D; --accent-text: #A34E00;
+  --line: #E9E9E9; --accent: #079D55; --accent-text: #067A42;
   --pad: clamp(20px, 3.4vw, 48px);
   --font: "Instrument Sans", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }

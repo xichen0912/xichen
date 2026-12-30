@@ -1,5 +1,5 @@
 /* About 页的头像和手写批注。头像是墨色，批注是橙色，各改一个变量。 */
-:root { --ink: #2B2B2B; --mark: #F5820D; }
+:root { --ink: #2B2B2B; --mark: #079D55; }
 body { position: relative; }
 
 /* 头像：在 “Hi, I am Bella.” 上方 */

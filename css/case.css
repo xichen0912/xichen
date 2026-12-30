@@ -6,7 +6,7 @@
    ========================================================================== */
 :root {
   --c-fg: #191919; --c-soft: #555555; --c-line: #E6E6E6;
-  --c-grey: #F5F5F5; --c-green: #079D55; --c-accent: #F5820D; --c-accent-text: #A34E00;
+  --c-grey: #F5F5F5; --c-green: #079D55; --c-accent: #079D55; --c-accent-text: #067A42;
   --c-side: 248px;
   --c-pad: clamp(20px, 6vw, 80px);
   --c-gap: clamp(64px, 9vw, 120px);

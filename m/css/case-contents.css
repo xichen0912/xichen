@@ -33,10 +33,10 @@
   .case-side__crumb strong { font-weight: 500; color: #191919; }
   .case-side__nav { display: flex; flex-direction: column; gap: 12px; }
   .case-side__nav a { position: relative; }
-  .case-side__nav a[aria-current] { color: #A34E00; }
+  .case-side__nav a[aria-current] { color: #067A42; }
   .case-side__nav a[aria-current]::before {
     content: ""; position: absolute; left: -14px; top: .55em;
-    width: 5px; height: 5px; background: #F5820D;
+    width: 5px; height: 5px; background: #079D55;
   }
   .case-side__next { font-size: 14px; }
 }
@@ -130,7 +130,7 @@ html.cm-measuring .boards > .board { zoom: 1 !important; }
     padding: 0 16px 0 12px; border: 0; background: none;
     font: inherit; color: #191919; text-align: left;
   }
-  .case-jump__n { font-size: 12px; font-weight: 600; color: #A34E00; font-variant-numeric: tabular-nums; }
+  .case-jump__n { font-size: 12px; font-weight: 600; color: #067A42; font-variant-numeric: tabular-nums; }
   .case-jump__t { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .case-jump__c { font-size: 12px; color: #6F6F6F; font-variant-numeric: tabular-nums; }
   .case-jump svg { flex: none; color: #6F6F6F; transition: transform .2s; }
@@ -145,6 +145,6 @@ html.cm-measuring .boards > .board { zoom: 1 !important; }
   .case-sheet a { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 20px; font-size: 16px; color: #191919; }
   .case-sheet a span { font-size: 12px; font-weight: 600; color: #6F6F6F; font-variant-numeric: tabular-nums; }
   .case-sheet a[aria-current] { font-weight: 600; background: #F5F5F5; }
-  .case-sheet a[aria-current] span { color: #A34E00; }
+  .case-sheet a[aria-current] span { color: #067A42; }
 
 }
